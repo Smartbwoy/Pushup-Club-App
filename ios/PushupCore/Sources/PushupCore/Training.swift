@@ -39,9 +39,11 @@ public struct TrainingProgram: Identifiable, Equatable, Sendable {
     public static func challenge(baseline: Int, day: Int) -> TrainingProgram {
         let day = min(30, max(1, day))
         let recovery = day % 5 == 0 && day < 30
-        let progression = (1 + Double(day - 1) / 29 * 1.6) * (recovery ? 0.65 : 1)
-        let total = max(10, Int((Double(max(3, baseline)) * 2.2 * progression).rounded()))
-        let sets = day == 30 ? [max(1, baseline)] : [0.28, 0.26, 0.24, 0.22].map { max(2, Int((Double(total) * $0).rounded())) }
+        // Float arithmetic and positive rounding match Android's challenge generator.
+        let progression: Float = (1 + Float(day - 1) / 29 * 1.6) * (recovery ? 0.65 : 1)
+        let total = max(10, Int((Float(max(3, baseline)) * 2.2 * progression).rounded()))
+        let weights: [Float] = [0.28, 0.26, 0.24, 0.22]
+        let sets = day == 30 ? [max(1, baseline)] : weights.map { max(2, Int((Float(total) * $0).rounded())) }
         return TrainingProgram(id: "challenge_30_day_\(day)", name: day == 30 ? "Day 30 · Final retest" : "Day \(day) · \(recovery ? "Recovery" : "Build")",
                                description: day == 30 ? "Complete one comfortable maximum set, then save your result." : "Follow the sets at your own pace. Rest when you need to.",
                                difficulty: recovery ? "Recovery" : "Challenge", sets: sets, restTimeSeconds: 45)

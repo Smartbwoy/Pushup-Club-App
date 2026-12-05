@@ -61,7 +61,7 @@ xcodebuild test -project ios/PushupClub.xcodeproj -scheme PushupClub \
   -resultBundlePath ios/TestResults.xcresult CODE_SIGNING_ALLOWED=NO
 ```
 
-The iOS Actions workflow selects an available iPhone, checks project generation, runs core tests, builds the app and widget, and runs persistence and UI tests. Test bundles, screenshots and the **simulator** app are uploaded as artifacts. That app cannot be installed on a physical iPhone and is not an App Store IPA.
+The iOS Actions workflow selects an available iPhone, checks project generation, runs core tests, builds the app and widget, and runs persistence and UI tests. Test bundles, screenshots and the **simulator** app (in `PushupClub-simulator.zip`, preserving executable permissions) are uploaded as artifacts. That app cannot be installed on a physical iPhone and is not an App Store IPA.
 
 Before release, test camera/proximity detection in normal and low light, interruptions, physical-device signing, widget data sharing, notification denial and delivery, Apple/Google login, concurrent club membership and full account deletion against a development Firebase project. Simulator checks cannot validate these hardware and account-dependent paths.
 

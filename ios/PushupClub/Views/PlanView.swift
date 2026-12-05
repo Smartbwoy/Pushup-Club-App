@@ -68,7 +68,9 @@ struct PlanView: View {
                 } catch { store.message = error.localizedDescription }
             }
             .confirmationDialog("Replace your history with \(imported?.sessions.count ?? 0) imported workouts?", isPresented: Binding(get: { imported != nil }, set: { if !$0 { imported = nil } }), titleVisibility: .visible) {
-                Button("Replace with backup", role: .destructive) { if let imported { _ = store.restore(imported) }; imported = nil }
+                if let candidate = imported {
+                    Button("Replace with backup", role: .destructive) { _ = store.restore(candidate); imported = nil }
+                }
             } message: { Text("Your current data will first be saved as a safety backup. Your club account stays signed in.") }
             .sheet(isPresented: $privacy) { PrivacyView() }
     }

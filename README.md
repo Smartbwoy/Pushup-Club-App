@@ -26,7 +26,7 @@ The native Apple application lives in [`ios/`](ios/README.md), beside the Androi
 ## Get the App & Contributor Setup
 
 - **Google Play Package ID**: `com.aistudio.pushuptracker.fylsqb`
-- **Requirements**: JDK 17, Android SDK platform `android-36.1`, and Build Tools `36.0.0`. Open this directory in Android Studio or set `ANDROID_HOME` to your SDK path.
+- **Requirements**: JDK 21 (required by the API 36 Robolectric tests), Android SDK platform `android-36.1`, and Build Tools `36.0.0`. Open this directory in Android Studio or set `ANDROID_HOME` to your SDK path.
 - **Firebase setup**:
   1. Choose a Firebase project you control and register an Android app with package `com.aistudio.pushuptracker.fylsqb`.
   2. Enable Google as an Authentication provider. Register your debug certificate SHA-1/SHA-256 (run `./gradlew signingReport`) and, for distribution, your **Play app signing** certificate fingerprints. The upload certificate alone is insufficient for Play installs.

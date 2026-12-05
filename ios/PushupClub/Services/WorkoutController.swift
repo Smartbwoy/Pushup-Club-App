@@ -13,6 +13,7 @@ final class WorkoutController: ObservableObject {
     private var proximityObserver: NSObjectProtocol?
     private var proximityDetector = ProximityRepDetector()
     private var panelVisible = false
+    private var allowsCounting = false
     private var selectionTask: Task<Void, Never>?
     init(store: AppStore) {
         self.store = store
@@ -21,7 +22,7 @@ final class WorkoutController: ObservableObject {
         }
     }
     var draft: WorkoutDraft? { store.snapshot.draft }
-    var running: Bool { draft?.phase == .running && panelVisible }
+    var running: Bool { draft?.phase == .running && panelVisible && allowsCounting }
     func start(_ program: TrainingProgram? = nil) {
         guard draft == nil else { return }
         let target = max(1, store.snapshot.preferences.dailyTarget - Metrics.today(store.snapshot.sessions))
@@ -29,6 +30,7 @@ final class WorkoutController: ObservableObject {
     }
     func showPanel() {
         panelVisible = true
+        allowsCounting = draft?.phase == .running
         // Recovered drafts remain paused until the user chooses Resume.
         selectMode(store.snapshot.preferences.preferredCounterMode, remember: false)
         if draft?.phase == .running { speak("Session started. Begin when ready.") }
@@ -40,10 +42,12 @@ final class WorkoutController: ObservableObject {
         if amount > 0 { UIImpactFeedbackGenerator(style: .light).impactOccurred(); speak("\(draft?.currentReps ?? 0)") }
     }
     func pause() {
+        allowsCounting = false
         store.updateDraft { $0.pause(at: Date().milliseconds) }; stopSensors(); stopSpeech()
     }
     func resume() {
-        store.updateDraft { $0.resume(at: Date().milliseconds) }; activateMode(); speak("Continue when ready.")
+        store.updateDraft { $0.resume(at: Date().milliseconds) }; allowsCounting = draft?.phase == .running
+        activateMode(); speak("Continue when ready.")
     }
     func tick() {
         now = Date()
@@ -54,16 +58,18 @@ final class WorkoutController: ObservableObject {
     func nextSet() {
         guard var current = draft else { return }
         if current.endSet(at: Date().milliseconds) { finish(); return }
-        store.update { $0.draft = current }; camera.setCounting(false)
+        guard store.update({ $0.draft = current }) else { pause(); return }
+        camera.setCounting(false)
         UIDevice.current.isProximityMonitoringEnabled = false
         speak("Rest for \(current.restSeconds) seconds.")
     }
     func skipRest() { store.updateDraft { $0.skipRest() }; activateMode(); speak("Next set.") }
     func finish() {
+        pause()
         guard store.saveWorkout() else { return }; stopSensors(); stopSpeech()
         UINotificationFeedbackGenerator().notificationOccurred(.success)
     }
-    func discard() { stopSensors(); stopSpeech(); store.update { $0.draft = nil } }
+    func discard() { pause(); store.update { $0.draft = nil } }
     func selectMode(_ selected: CounterMode, remember: Bool = true) {
         stopSensors(); mode = selected; sensorMessage = nil
         if remember { store.updatePreferences { $0.preferredCounterMode = selected } }

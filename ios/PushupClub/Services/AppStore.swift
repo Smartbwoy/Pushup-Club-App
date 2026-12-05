@@ -119,7 +119,10 @@ final class AppStore: ObservableObject {
                                       "updatedAt": now.timeIntervalSince1970, "total": snapshot.sessions.reduce(0) { $0 + $1.totalPushUps }]
         do {
             let data = try JSONSerialization.data(withJSONObject: payload)
-            try data.write(to: directory.appendingPathComponent("widget-summary.json"), options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+            var summaryURL = directory.appendingPathComponent("widget-summary.json")
+            try data.write(to: summaryURL, options: [.atomic, .completeFileProtectionUntilFirstUserAuthentication])
+            var values = URLResourceValues(); values.isExcludedFromBackup = true
+            try summaryURL.setResourceValues(values)
             WidgetCenter.shared.reloadAllTimelines()
         } catch { /* A widget failure never prevents saving a workout. */ }
     }

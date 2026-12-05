@@ -46,4 +46,17 @@ final class PersistenceTests: XCTestCase {
         XCTAssertFalse(store.update { $0.sessions = [WorkoutSession(reps: [8])] })
         XCTAssertTrue(store.snapshot.sessions.isEmpty); XCTAssertNotNil(store.message)
     }
+    func testInterruptionStopsCountingEvenWhenPauseCannotBeWrittenToDisk() throws {
+        let persistence = temporary(); defer { try? FileManager.default.removeItem(at: persistence.directory) }
+        let store = AppStore(persistence: persistence, writesWidget: false)
+        let controller = WorkoutController(store: store)
+        controller.start(); controller.showPanel(); controller.count()
+        XCTAssertEqual(store.snapshot.draft?.currentReps, 1)
+        try FileManager.default.removeItem(at: persistence.directory)
+        try Data("storage unavailable".utf8).write(to: persistence.directory)
+        controller.pause(); controller.count()
+        XCTAssertFalse(controller.running)
+        XCTAssertEqual(store.snapshot.draft?.currentReps, 1)
+        XCTAssertNotNil(store.message)
+    }
 }

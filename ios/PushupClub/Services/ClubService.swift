@@ -264,7 +264,8 @@ final class ClubService: ObservableObject {
     private func present(_ error: Error) {
         let code = (error as NSError).code
         if (error as NSError).domain == ASAuthorizationError.errorDomain && code == ASAuthorizationError.canceled.rawValue { return }
-        if (error as NSError).domain == kGIDSignInErrorDomain && code == GIDSignInErrorCode.canceled.rawValue { return }
+        // kGIDSignInErrorCodeCanceled in the pinned SDK's GIDSignIn.h is -5.
+        if (error as NSError).domain == kGIDSignInErrorDomain && code == -5 { return }
         message = error.localizedDescription
     }
     private static func presenter() -> UIViewController? {

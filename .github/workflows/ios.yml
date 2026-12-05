@@ -48,13 +48,19 @@ jobs:
             -destination "platform=iOS Simulator,id=$IOS_SIMULATOR_ID" \
             -derivedDataPath ios/build -resultBundlePath ios/TestResults.xcresult \
             CODE_SIGNING_ALLOWED=NO 2>&1 | tee ios/xcodebuild.log
+      - name: Package simulator app with executable permissions preserved
+        if: always()
+        run: |
+          if [ -x ios/build/Build/Products/Debug-iphonesimulator/PushupClub.app/PushupClub ]; then
+            ditto -c -k --sequesterRsrc --keepParent ios/build/Build/Products/Debug-iphonesimulator/PushupClub.app ios/PushupClub-simulator.zip
+          fi
       - name: Upload simulator app, screenshots and test results
         if: always()
         uses: actions/upload-artifact@v4
         with:
           name: PushupClub-iOS-simulator-and-test-results
           path: |
-            ios/build/Build/Products/Debug-iphonesimulator/PushupClub.app
+            ios/PushupClub-simulator.zip
             ios/TestResults.xcresult
             ios/xcodebuild.log
           retention-days: 14
