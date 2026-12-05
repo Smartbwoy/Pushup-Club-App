@@ -1,0 +1,60 @@
+name: iOS build and tests
+on:
+  push:
+    paths: ['ios/**', '.github/workflows/ios.yml', 'app/src/main/java/com/example/data/model/TrainingProgram.kt']
+  pull_request:
+    paths: ['ios/**', '.github/workflows/ios.yml', 'app/src/main/java/com/example/data/model/TrainingProgram.kt']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  iphone:
+    runs-on: macos-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: maxim-lobanov/setup-xcode@v1
+        with:
+          xcode-version: latest-stable
+      - name: Check generated project and property lists
+        run: |
+          python3 ios/scripts/generate_project.py
+          python3 ios/scripts/check_android_contract.py
+          git diff --exit-code -- ios/PushupClub.xcodeproj
+          plutil -lint ios/PushupClub.xcodeproj/project.pbxproj
+          find ios/Config ios/PushupClub/Resources -type f \( -name '*.plist' -o -name '*.entitlements' -o -name '*.xcprivacy' \) -exec plutil -lint {} \;
+      - name: Test workout engine and Android backup compatibility
+        run: swift test --package-path ios/PushupCore
+      - name: Select an installed iPhone simulator
+        run: |
+          python3 - <<'PY'
+          import json, os, subprocess
+          devices = json.loads(subprocess.check_output(['xcrun', 'simctl', 'list', 'devices', 'available', '-j']))['devices']
+          candidates = [d for runtime, entries in sorted(devices.items(), reverse=True) if '.iOS-' in runtime for d in entries if d['name'].startswith('iPhone') and d.get('isAvailable', False)]
+          if not candidates:
+              raise SystemExit('No installed iPhone simulator was found.')
+          with open(os.environ['GITHUB_ENV'], 'a') as output:
+              output.write('IOS_SIMULATOR_ID=' + candidates[0]['udid'] + '\n')
+          print('Using', candidates[0]['name'])
+          PY
+      - name: Build app and widget and run persistence and UI tests
+        run: |
+          set -o pipefail
+          xcodebuild test \
+            -project ios/PushupClub.xcodeproj -scheme PushupClub \
+            -destination "platform=iOS Simulator,id=$IOS_SIMULATOR_ID" \
+            -derivedDataPath ios/build -resultBundlePath ios/TestResults.xcresult \
+            CODE_SIGNING_ALLOWED=NO 2>&1 | tee ios/xcodebuild.log
+      - name: Upload simulator app, screenshots and test results
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: PushupClub-iOS-simulator-and-test-results
+          path: |
+            ios/build/Build/Products/Debug-iphonesimulator/PushupClub.app
+            ios/TestResults.xcresult
+            ios/xcodebuild.log
+          retention-days: 14

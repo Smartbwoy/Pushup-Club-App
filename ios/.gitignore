@@ -1,0 +1,15 @@
+build/
+.build/
+**/.build/
+TestResults.xcresult/
+xcodebuild.log
+**/xcuserdata/
+Config/Local.xcconfig
+Config/GoogleService-Info.plist
+*.ipa
+*.xcarchive/
+*.mobileprovision
+*.p12
+*.p8
+**/.swiftpm/
+**/__pycache__/

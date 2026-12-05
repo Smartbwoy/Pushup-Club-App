@@ -2,7 +2,11 @@
 
 **Track reps, follow a plan, and see progress—solo or with friends.**
 
-Pushup Club is an offline-first Android push-up tracker built with Kotlin, Jetpack Compose, Room, CameraX, and optional Firebase Cloud Firestore clubs. It helps beginners and experienced athletes build upper-body consistency with guided adaptive programs, a 30-day challenge, weekly goal tracking, hands-free proximity or camera rep counting, smart local reminders, and optional social clubs.
+Pushup Club is an offline-first push-up tracker with an Android application built with Kotlin and Jetpack Compose and a native SwiftUI application for iPhone and iPad. It helps beginners and experienced athletes build upper-body consistency with guided adaptive programs, a 30-day challenge, goal tracking, hands-free proximity or camera rep counting, local reminders, and optional Firebase clubs.
+
+## iPhone and iPad
+
+The native Apple application lives in [`ios/`](ios/README.md), beside the Android app in the same repository. Open [`ios/PushupClub.xcodeproj`](ios/PushupClub.xcodeproj) with Xcode 26.2+ to build for iOS/iPadOS 17+. Solo workouts work without Firebase configuration. Android and iPhone share the version 1 JSON backup format and optional club backend; their native projects build independently. See the [iOS setup, testing and TestFlight guide](ios/README.md).
 
 ## Core Features
 

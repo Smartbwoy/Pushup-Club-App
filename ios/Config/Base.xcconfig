@@ -1,0 +1,8 @@
+APP_BUNDLE_IDENTIFIER = com.elevizion.pushupclub
+PUSHUP_APP_GROUP = group.$(APP_BUNDLE_IDENTIFIER)
+GOOGLE_REVERSED_CLIENT_ID = com.elevizion.pushupclub.google.not-configured
+FIRESTORE_DATABASE_ID = ai-studio-android-pushuppr-a72b6cbe-543d-4d34-bada-c05abe31a1bf
+MARKETING_VERSION = 1.0.0
+CURRENT_PROJECT_VERSION = 1
+// Personal signing and OAuth values belong in the ignored Local.xcconfig.
+#include? "Local.xcconfig"
