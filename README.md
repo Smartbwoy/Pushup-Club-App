@@ -2,7 +2,11 @@
 
 **Track reps, follow a plan, and see progress—solo or with friends.**
 
-Pushup Club is an offline-first Android push-up tracker built with Kotlin, Jetpack Compose, Room, CameraX, and optional Firebase Cloud Firestore clubs. It helps beginners and experienced athletes build upper-body consistency with guided adaptive programs, a 30-day challenge, weekly goal tracking, hands-free proximity or camera rep counting, smart local reminders, and optional social clubs.
+Pushup Club is an offline-first push-up tracker with an Android application built with Kotlin and Jetpack Compose and a native SwiftUI application for iPhone and iPad. It helps beginners and experienced athletes build upper-body consistency with guided adaptive programs, a 30-day challenge, goal tracking, hands-free proximity or camera rep counting, local reminders, and optional Firebase clubs.
+
+## iPhone and iPad
+
+The native Apple application lives in [`ios/`](ios/README.md), beside the Android app in the same repository. Open [`ios/PushupClub.xcodeproj`](ios/PushupClub.xcodeproj) with Xcode 26.2+ to build for iOS/iPadOS 17+. Solo workouts work without Firebase configuration. Android and iPhone share the version 1 JSON backup format and optional club backend; their native projects build independently. See the [iOS setup, testing and TestFlight guide](ios/README.md).
 
 ## Core Features
 
@@ -22,7 +26,7 @@ Pushup Club is an offline-first Android push-up tracker built with Kotlin, Jetpa
 ## Get the App & Contributor Setup
 
 - **Google Play Package ID**: `com.aistudio.pushuptracker.fylsqb`
-- **Requirements**: JDK 17, Android SDK platform `android-36.1`, and Build Tools `36.0.0`. Open this directory in Android Studio or set `ANDROID_HOME` to your SDK path.
+- **Requirements**: JDK 21 (required by the API 36 Robolectric tests), Android SDK platform `android-36.1`, and Build Tools `36.0.0`. Open this directory in Android Studio or set `ANDROID_HOME` to your SDK path.
 - **Firebase setup**:
   1. Choose a Firebase project you control and register an Android app with package `com.aistudio.pushuptracker.fylsqb`.
   2. Enable Google as an Authentication provider. Register your debug certificate SHA-1/SHA-256 (run `./gradlew signingReport`) and, for distribution, your **Play app signing** certificate fingerprints. The upload certificate alone is insufficient for Play installs.

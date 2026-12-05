@@ -1,0 +1,10 @@
+{
+  "app": "Pushup Club",
+  "formatVersion": 1,
+  "exportedAt": 1796481700000,
+  "preferences": {"weeklyTarget": 100, "voiceCoachEnabled": false, "notificationsEnabled": false, "hasCompletedOnboarding": true, "experienceLevel": "Beginner", "preferredCounterMode": "TAP"},
+  "dailyPlans": [{"dayOfWeek": 1, "dayName": "Monday", "isEnabled": true, "workoutTime": "18:00", "dailyTarget": 35}],
+  "sessions": [{"timestamp": 1796481600000, "totalPushUps": 14, "setsCount": 3, "repsListString": "5,5,4", "restTimeSeconds": 45, "programId": "beginner"}],
+  "thirtyDayChallenge": {"isStarted": true, "initialMaxReps": 10, "completedDays": 2, "finalMaxReps": 0},
+  "adaptiveMultipliers": {"beginner": 1.1}
+}

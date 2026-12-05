@@ -1,0 +1,1073 @@
+// !$*UTF8*$!
+{
+	"archiveVersion" = 1;
+	"classes" = {
+	};
+	"objectVersion" = 60;
+	"objects" = {
+		"01D45A54D5E8386194B31FCE" = {
+			"isa" = "XCSwiftPackageProductDependency";
+			"package" = "7B0E35EBC7CB7E851D95FB5F";
+			"productName" = "GoogleSignIn";
+		};
+		"0815A74CA93ECBE32594FCFC" = {
+			"isa" = "PBXBuildFile";
+			"productRef" = "F8043BD531C93F78551633B0";
+		};
+		"0D6976D6A880A007DFD62714" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"name" = "AppStore.swift";
+			"path" = "PushupClub/Services/AppStore.swift";
+			"sourceTree" = "<group>";
+		};
+		"132B664FEF4E7C3F8D8CB17E" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+				"34587A044D22B26231986996",
+				"5DF4FA9377289F591059F3D4",
+				"44E747B7AED5426235F87A7C",
+				"728CEA270FFFD96094202712",
+				"57528A6A1B35234D13EA68F5",
+				"D614F48ABA4E524936450AB1",
+				"F57FC2E39F30D7D3699C18C6",
+				"318DF1D6FD2B0A4094471ADA",
+				"3CCD9A610BF7426E48B866EB",
+				"35BAFE5C4DC3AFF65FBDFECA",
+				"44C2BFB86920D54180C612F3",
+				"E9A8A59424F045096EF09B69",
+				"6BFB37D5DF01CED3B8DFA370",
+				"31E0C5AD3091537FB6E4C639",
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"1371C2545E28C981BF9A6808" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+				"F3E5D16F28B5E4C0D18C00B9",
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"156052F04525D0F710673CF0" = {
+			"isa" = "PBXGroup";
+			"name" = "Tests";
+			"children" = (
+				"E1DDEF79067362C1F4681086",
+				"CF2AF7C4736B6B25879F5821",
+			);
+			"sourceTree" = "<group>";
+		};
+		"1585D0C697436D0559EA008B" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				"8BEA0D51AB35CFE76F983610",
+				"A9521319A055496F83958C23",
+			);
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+		"15AFF565EFBB33D6AA1324D8" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.plist.entitlements";
+			"name" = "Widget.entitlements";
+			"path" = "Config/Widget.entitlements";
+			"sourceTree" = "<group>";
+		};
+		"17340A38199E1980DCC3F901" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"name" = "OnboardingView.swift";
+			"path" = "PushupClub/Views/OnboardingView.swift";
+			"sourceTree" = "<group>";
+		};
+		"18567C22809C73FDDD221B64" = {
+			"isa" = "PBXTargetDependency";
+			"target" = "C1FEC861720209EA4D7C92B2";
+			"targetProxy" = "DB2473FA2A306D8379A5BCE5";
+		};
+		"198AE895AEDA17FA65B497E0" = {
+			"isa" = "PBXBuildFile";
+			"productRef" = "E45EF7789EB080CD47E6306A";
+		};
+		"19A76ECAD6E7799BFA9AC164" = {
+			"isa" = "XCSwiftPackageProductDependency";
+			"package" = "E1823BFFAEB4E505466451C6";
+			"productName" = "PushupCore";
+		};
+		"1D8BA0F43ADC8D43ABF8436D" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+				"FBBC260AE7871F7626885163",
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"1F647313778C4241E549CADF" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+				"313FD480523E244A17E582E7",
+				"E6AB32703BDC4DE66726FBAA",
+				"0815A74CA93ECBE32594FCFC",
+				"A0CFC3CB81B6F81C503AFAB3",
+				"768531B95126E302662CE788",
+				"198AE895AEDA17FA65B497E0",
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"200761F80E129CF8520571C3" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"name" = "ClubService.swift";
+			"path" = "PushupClub/Services/ClubService.swift";
+			"sourceTree" = "<group>";
+		};
+		"2146E2D8FDDC132B52A49FEA" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"21A41459011EBDE04B3B2E0F" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "folder";
+			"name" = "PushupCore";
+			"path" = "PushupCore";
+			"sourceTree" = "<group>";
+		};
+		"247BF104A9AD002C539DA531" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				"262E02E3C63E2FBADCBCB6A2",
+				"86E0D76135EE80816AB07AC0",
+			);
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+		"262E02E3C63E2FBADCBCB6A2" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"buildSettings" = {
+				"CLANG_ENABLE_MODULES" = "YES";
+				"CLANG_ENABLE_OBJC_ARC" = "YES";
+				"SDKROOT" = "iphoneos";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"SWIFT_VERSION" = "5.0";
+				"SWIFT_STRICT_CONCURRENCY" = "minimal";
+				"SWIFT_COMPILATION_MODE" = "wholemodule";
+				"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf";
+				"ONLY_ACTIVE_ARCH" = "YES";
+				"ENABLE_TESTABILITY" = "YES";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "$(inherited) DEBUG";
+				"GCC_PREPROCESSOR_DEFINITIONS" = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+			};
+		};
+		"27A5DFD18EBAC9F371811297" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+				"822545641FD74743B460C0DF",
+				"5225785B114BE26BF319229D",
+				"5ACF0060D944CBCBECF8B183",
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"3079FA298177EB730E561DCD" = {
+			"isa" = "PBXNativeTarget";
+			"buildConfigurationList" = "45289B399324732EC1430A81";
+			"buildPhases" = (
+				"CC0E4ECC839421F5815D58D9",
+				"2146E2D8FDDC132B52A49FEA",
+				"FC13428D62183FB56428DDC4",
+			);
+			"buildRules" = (
+			);
+			"dependencies" = (
+			);
+			"name" = "PushupClubWidget";
+			"packageProductDependencies" = (
+			);
+			"productName" = "PushupClubWidget";
+			"productReference" = "955E76BE0A8818CB4A3094AB";
+			"productType" = "com.apple.product-type.app-extension";
+		};
+		"313FD480523E244A17E582E7" = {
+			"isa" = "PBXBuildFile";
+			"productRef" = "E07E33C07D0CEB2D6BB190B6";
+		};
+		"318DF1D6FD2B0A4094471ADA" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "D3F8E554EEFCA400D7B62FD1";
+		};
+		"31E0C5AD3091537FB6E4C639" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "B80DFEF6967F010B49B28B72";
+		};
+		"34587A044D22B26231986996" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "E95B846AFF1C244E98293271";
+		};
+		"35BAFE5C4DC3AFF65FBDFECA" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "8EBE11DBBC404AA42D3CF369";
+		};
+		"35CF32D7B6C402620FBD22E3" = {
+			"isa" = "PBXGroup";
+			"name" = "PushupClub";
+			"children" = (
+				"E95B846AFF1C244E98293271",
+				"0D6976D6A880A007DFD62714",
+				"BAAC67DFE8ECA4A8C120A568",
+				"200761F80E129CF8520571C3",
+				"E417F8C421FDCB5B7F0C7755",
+				"73065A93853EC1D5B44D3B72",
+				"A0877DA03E32C3269B70BED5",
+				"D3F8E554EEFCA400D7B62FD1",
+				"DC7D62E96988483593CCDFE4",
+				"8EBE11DBBC404AA42D3CF369",
+				"FB516240E8C8A167543DBB76",
+				"17340A38199E1980DCC3F901",
+				"78CB1544893641111816FD13",
+				"B80DFEF6967F010B49B28B72",
+				"C335E9253763F141CC56EBD2",
+				"3C48BCB56C4BAFA19E9B003E",
+				"B2F22CC3B87FC08963C6D821",
+			);
+			"sourceTree" = "<group>";
+		};
+		"3672DEE2A7EF841C4768A790" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"buildSettings" = {
+				"CODE_SIGN_STYLE" = "Automatic";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"SWIFT_VERSION" = "5.0";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"SWIFT_EMIT_LOC_STRINGS" = "YES";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "$(APP_BUNDLE_IDENTIFIER).widget";
+				"INFOPLIST_FILE" = "Config/Widget-Info.plist";
+				"GENERATE_INFOPLIST_FILE" = "NO";
+				"CODE_SIGN_ENTITLEMENTS" = "Config/Widget.entitlements";
+				"APPLICATION_EXTENSION_API_ONLY" = "YES";
+				"SKIP_INSTALL" = "YES";
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
+			};
+			"baseConfigurationReference" = "50778595AA221B068518C8A3";
+		};
+		"3840AC0CE3B04E6D79DBE3F2" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.cfbundle";
+			"includeInIndex" = 0;
+			"path" = "PushupClubUITests.xctest";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"3896773C6CC4DA5CC458BD08" = {
+			"isa" = "PBXTargetDependency";
+			"target" = "C1FEC861720209EA4D7C92B2";
+			"targetProxy" = "E1707087DC3F4608846B7476";
+		};
+		"3A4A578E569A34F5297C849E" = {
+			"isa" = "XCRemoteSwiftPackageReference";
+			"repositoryURL" = "https://github.com/firebase/firebase-ios-sdk.git";
+			"requirement" = {
+				"kind" = "exactVersion";
+				"version" = "13.2.0";
+			};
+		};
+		"3C48BCB56C4BAFA19E9B003E" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.xml";
+			"name" = "PrivacyInfo.xcprivacy";
+			"path" = "PushupClub/Resources/PrivacyInfo.xcprivacy";
+			"sourceTree" = "<group>";
+		};
+		"3C4EABBCFA46EC76058CC1D8" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				"F903B9F00BCD6493D6ADF09B",
+				"4AAF1B303D1D8D978ADAB352",
+			);
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+		"3CCD9A610BF7426E48B866EB" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "DC7D62E96988483593CCDFE4";
+		};
+		"41D3B8310FAFECFBB479A1E5" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.plist.xml";
+			"name" = "Info.plist";
+			"path" = "Config/Info.plist";
+			"sourceTree" = "<group>";
+		};
+		"44C2BFB86920D54180C612F3" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "FB516240E8C8A167543DBB76";
+		};
+		"44DCFB3DF17E70BE7692F388" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.plist.entitlements";
+			"name" = "PushupClub.entitlements";
+			"path" = "Config/PushupClub.entitlements";
+			"sourceTree" = "<group>";
+		};
+		"44E747B7AED5426235F87A7C" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "BAAC67DFE8ECA4A8C120A568";
+		};
+		"45289B399324732EC1430A81" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				"89D7CFB928139280CCC8035E",
+				"3672DEE2A7EF841C4768A790",
+			);
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+		"46CC949DB8D3045249780B68" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "E8E4BBA3F1566AF4A930B234";
+		};
+		"493E6B01515E7BDC94651370" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "E1DDEF79067362C1F4681086";
+		};
+		"4AAF1B303D1D8D978ADAB352" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"buildSettings" = {
+				"CODE_SIGN_STYLE" = "Automatic";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"SWIFT_VERSION" = "5.0";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"SWIFT_EMIT_LOC_STRINGS" = "YES";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "$(APP_BUNDLE_IDENTIFIER).pushupclubuitests";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				"TEST_TARGET_NAME" = "PushupClub";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
+			};
+			"baseConfigurationReference" = "50778595AA221B068518C8A3";
+		};
+		"4DBB434B7065612208775B2C" = {
+			"isa" = "PBXFrameworksBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"50778595AA221B068518C8A3" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.xcconfig";
+			"name" = "Base.xcconfig";
+			"path" = "Config/Base.xcconfig";
+			"sourceTree" = "<group>";
+		};
+		"514FD8379F3D5B871ED7905C" = {
+			"isa" = "PBXGroup";
+			"name" = "Root";
+			"children" = (
+				"35CF32D7B6C402620FBD22E3",
+				"DDF05173B376DE398B5EAD82",
+				"156052F04525D0F710673CF0",
+				"5619E268CFFE28118C19FC6A",
+				"21A41459011EBDE04B3B2E0F",
+				"5151B46607EBC8890D8DFCC2",
+			);
+			"sourceTree" = "<group>";
+		};
+		"5151B46607EBC8890D8DFCC2" = {
+			"isa" = "PBXGroup";
+			"name" = "Products";
+			"children" = (
+				"AEA07C400AE352DE58279EA9",
+				"955E76BE0A8818CB4A3094AB",
+				"63D5ED914D29767E2830B67C",
+				"3840AC0CE3B04E6D79DBE3F2",
+			);
+			"sourceTree" = "<group>";
+		};
+		"5225785B114BE26BF319229D" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "3C48BCB56C4BAFA19E9B003E";
+		};
+		"5457AB9FB521F7F7EF0268A3" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "955E76BE0A8818CB4A3094AB";
+			"settings" = {
+				"ATTRIBUTES" = (
+					"RemoveHeadersOnCopy",
+				);
+			};
+		};
+		"5619E268CFFE28118C19FC6A" = {
+			"isa" = "PBXGroup";
+			"name" = "Config";
+			"children" = (
+				"50778595AA221B068518C8A3",
+				"41D3B8310FAFECFBB479A1E5",
+				"9AB9E6398FC9A6A061ECAD43",
+				"44DCFB3DF17E70BE7692F388",
+				"646A36D3D0F68D9DF6EBCBEB",
+				"15AFF565EFBB33D6AA1324D8",
+			);
+			"sourceTree" = "<group>";
+		};
+		"57528A6A1B35234D13EA68F5" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "E417F8C421FDCB5B7F0C7755";
+		};
+		"5ACF0060D944CBCBECF8B183" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "B2F22CC3B87FC08963C6D821";
+		};
+		"5DF4FA9377289F591059F3D4" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "0D6976D6A880A007DFD62714";
+		};
+		"5F8EE9B0D0094FE5BC99077B" = {
+			"isa" = "PBXCopyFilesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"dstPath" = "";
+			"dstSubfolderSpec" = 13;
+			"files" = (
+				"5457AB9FB521F7F7EF0268A3",
+			);
+			"name" = "Embed App Extensions";
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"63D5ED914D29767E2830B67C" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.cfbundle";
+			"includeInIndex" = 0;
+			"path" = "PushupClubTests.xctest";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"646A36D3D0F68D9DF6EBCBEB" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.plist.xml";
+			"name" = "Widget-Info.plist";
+			"path" = "Config/Widget-Info.plist";
+			"sourceTree" = "<group>";
+		};
+		"6BFB37D5DF01CED3B8DFA370" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "78CB1544893641111816FD13";
+		};
+		"6C9A323880F8F2EA5022D8E3" = {
+			"isa" = "PBXNativeTarget";
+			"buildConfigurationList" = "E7F5A772BDD83A3C57FB8C66";
+			"buildPhases" = (
+				"E4954BB924B4FDCE420397B2",
+				"1D8BA0F43ADC8D43ABF8436D",
+			);
+			"buildRules" = (
+			);
+			"dependencies" = (
+				"18567C22809C73FDDD221B64",
+			);
+			"name" = "PushupClubTests";
+			"packageProductDependencies" = (
+				"19A76ECAD6E7799BFA9AC164",
+			);
+			"productName" = "PushupClubTests";
+			"productReference" = "63D5ED914D29767E2830B67C";
+			"productType" = "com.apple.product-type.bundle.unit-test";
+		};
+		"728CEA270FFFD96094202712" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "200761F80E129CF8520571C3";
+		};
+		"73065A93853EC1D5B44D3B72" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"name" = "WorkoutController.swift";
+			"path" = "PushupClub/Services/WorkoutController.swift";
+			"sourceTree" = "<group>";
+		};
+		"73A4EEAB01C9F23B5096E242" = {
+			"isa" = "PBXContainerItemProxy";
+			"containerPortal" = "98F54143AB4E86B28C3AFEE0";
+			"proxyType" = 1;
+			"remoteGlobalIDString" = "3079FA298177EB730E561DCD";
+			"remoteInfo" = "PushupClubWidget";
+		};
+		"768531B95126E302662CE788" = {
+			"isa" = "PBXBuildFile";
+			"productRef" = "01D45A54D5E8386194B31FCE";
+		};
+		"78CB1544893641111816FD13" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"name" = "PlanView.swift";
+			"path" = "PushupClub/Views/PlanView.swift";
+			"sourceTree" = "<group>";
+		};
+		"7B0E35EBC7CB7E851D95FB5F" = {
+			"isa" = "XCRemoteSwiftPackageReference";
+			"repositoryURL" = "https://github.com/google/GoogleSignIn-iOS.git";
+			"requirement" = {
+				"kind" = "exactVersion";
+				"version" = "10.1.0";
+			};
+		};
+		"822545641FD74743B460C0DF" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "C335E9253763F141CC56EBD2";
+		};
+		"830610B77209C11FB328E18C" = {
+			"isa" = "XCSwiftPackageProductDependency";
+			"package" = "3A4A578E569A34F5297C849E";
+			"productName" = "FirebaseFirestore";
+		};
+		"85DD5D7A9D230CE9D86E0A94" = {
+			"isa" = "PBXNativeTarget";
+			"buildConfigurationList" = "3C4EABBCFA46EC76058CC1D8";
+			"buildPhases" = (
+				"1371C2545E28C981BF9A6808",
+				"4DBB434B7065612208775B2C",
+			);
+			"buildRules" = (
+			);
+			"dependencies" = (
+				"3896773C6CC4DA5CC458BD08",
+			);
+			"name" = "PushupClubUITests";
+			"packageProductDependencies" = (
+			);
+			"productName" = "PushupClubUITests";
+			"productReference" = "3840AC0CE3B04E6D79DBE3F2";
+			"productType" = "com.apple.product-type.bundle.ui-testing";
+		};
+		"86E0D76135EE80816AB07AC0" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"buildSettings" = {
+				"CLANG_ENABLE_MODULES" = "YES";
+				"CLANG_ENABLE_OBJC_ARC" = "YES";
+				"SDKROOT" = "iphoneos";
+				"SUPPORTED_PLATFORMS" = "iphoneos iphonesimulator";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"SWIFT_VERSION" = "5.0";
+				"SWIFT_STRICT_CONCURRENCY" = "minimal";
+				"SWIFT_COMPILATION_MODE" = "wholemodule";
+				"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
+			};
+		};
+		"89D7CFB928139280CCC8035E" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"buildSettings" = {
+				"CODE_SIGN_STYLE" = "Automatic";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"SWIFT_VERSION" = "5.0";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"SWIFT_EMIT_LOC_STRINGS" = "YES";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "$(APP_BUNDLE_IDENTIFIER).widget";
+				"INFOPLIST_FILE" = "Config/Widget-Info.plist";
+				"GENERATE_INFOPLIST_FILE" = "NO";
+				"CODE_SIGN_ENTITLEMENTS" = "Config/Widget.entitlements";
+				"APPLICATION_EXTENSION_API_ONLY" = "YES";
+				"SKIP_INSTALL" = "YES";
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf";
+				"ONLY_ACTIVE_ARCH" = "YES";
+				"ENABLE_TESTABILITY" = "YES";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "$(inherited) DEBUG";
+				"GCC_PREPROCESSOR_DEFINITIONS" = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+			};
+			"baseConfigurationReference" = "50778595AA221B068518C8A3";
+		};
+		"8BEA0D51AB35CFE76F983610" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"buildSettings" = {
+				"CODE_SIGN_STYLE" = "Automatic";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"SWIFT_VERSION" = "5.0";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"SWIFT_EMIT_LOC_STRINGS" = "YES";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "$(APP_BUNDLE_IDENTIFIER)";
+				"INFOPLIST_FILE" = "Config/Info.plist";
+				"GENERATE_INFOPLIST_FILE" = "NO";
+				"CODE_SIGN_ENTITLEMENTS" = "Config/PushupClub.entitlements";
+				"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+				"ENABLE_PREVIEWS" = "YES";
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf";
+				"ONLY_ACTIVE_ARCH" = "YES";
+				"ENABLE_TESTABILITY" = "YES";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "$(inherited) DEBUG";
+				"GCC_PREPROCESSOR_DEFINITIONS" = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+			};
+			"baseConfigurationReference" = "50778595AA221B068518C8A3";
+		};
+		"8EBE11DBBC404AA42D3CF369" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"name" = "Components.swift";
+			"path" = "PushupClub/Views/Components.swift";
+			"sourceTree" = "<group>";
+		};
+		"955E76BE0A8818CB4A3094AB" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.app-extension";
+			"includeInIndex" = 0;
+			"path" = "PushupClubWidget.appex";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"98F54143AB4E86B28C3AFEE0" = {
+			"isa" = "PBXProject";
+			"attributes" = {
+				"BuildIndependentTargetsInParallel" = "YES";
+				"LastUpgradeCheck" = "2620";
+				"TargetAttributes" = {
+					"C1FEC861720209EA4D7C92B2" = {
+						"CreatedOnToolsVersion" = "26.2";
+					};
+					"3079FA298177EB730E561DCD" = {
+						"CreatedOnToolsVersion" = "26.2";
+					};
+					"6C9A323880F8F2EA5022D8E3" = {
+						"CreatedOnToolsVersion" = "26.2";
+					};
+					"85DD5D7A9D230CE9D86E0A94" = {
+						"CreatedOnToolsVersion" = "26.2";
+					};
+				};
+			};
+			"buildConfigurationList" = "247BF104A9AD002C539DA531";
+			"compatibilityVersion" = "Xcode 15.0";
+			"developmentRegion" = "en";
+			"hasScannedForEncodings" = 0;
+			"knownRegions" = (
+				"en",
+				"Base",
+			);
+			"mainGroup" = "514FD8379F3D5B871ED7905C";
+			"packageReferences" = (
+				"E1823BFFAEB4E505466451C6",
+				"3A4A578E569A34F5297C849E",
+				"7B0E35EBC7CB7E851D95FB5F",
+			);
+			"productRefGroup" = "5151B46607EBC8890D8DFCC2";
+			"projectDirPath" = "";
+			"projectRoot" = "";
+			"targets" = (
+				"C1FEC861720209EA4D7C92B2",
+				"3079FA298177EB730E561DCD",
+				"6C9A323880F8F2EA5022D8E3",
+				"85DD5D7A9D230CE9D86E0A94",
+			);
+		};
+		"992CBA11084A6B5FCE09D03F" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "D8E5373F4B5F2A924B6E589E";
+		};
+		"9AB9E6398FC9A6A061ECAD43" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text";
+			"name" = "Local.xcconfig.example";
+			"path" = "Config/Local.xcconfig.example";
+			"sourceTree" = "<group>";
+		};
+		"A0877DA03E32C3269B70BED5" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"name" = "AchievementsView.swift";
+			"path" = "PushupClub/Views/AchievementsView.swift";
+			"sourceTree" = "<group>";
+		};
+		"A0CFC3CB81B6F81C503AFAB3" = {
+			"isa" = "PBXBuildFile";
+			"productRef" = "830610B77209C11FB328E18C";
+		};
+		"A3745906E774348F0555557D" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"buildSettings" = {
+				"CODE_SIGN_STYLE" = "Automatic";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"SWIFT_VERSION" = "5.0";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"SWIFT_EMIT_LOC_STRINGS" = "YES";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "$(APP_BUNDLE_IDENTIFIER).pushupclubtests";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				"TEST_HOST" = "$(BUILT_PRODUCTS_DIR)/PushupClub.app/PushupClub";
+				"BUNDLE_LOADER" = "$(TEST_HOST)";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf";
+				"ONLY_ACTIVE_ARCH" = "YES";
+				"ENABLE_TESTABILITY" = "YES";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "$(inherited) DEBUG";
+				"GCC_PREPROCESSOR_DEFINITIONS" = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+			};
+			"baseConfigurationReference" = "50778595AA221B068518C8A3";
+		};
+		"A85480A9527F98A0BB1A3FB3" = {
+			"isa" = "PBXTargetDependency";
+			"target" = "3079FA298177EB730E561DCD";
+			"targetProxy" = "73A4EEAB01C9F23B5096E242";
+		};
+		"A9521319A055496F83958C23" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"buildSettings" = {
+				"CODE_SIGN_STYLE" = "Automatic";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"SWIFT_VERSION" = "5.0";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"SWIFT_EMIT_LOC_STRINGS" = "YES";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "$(APP_BUNDLE_IDENTIFIER)";
+				"INFOPLIST_FILE" = "Config/Info.plist";
+				"GENERATE_INFOPLIST_FILE" = "NO";
+				"CODE_SIGN_ENTITLEMENTS" = "Config/PushupClub.entitlements";
+				"ASSETCATALOG_COMPILER_APPICON_NAME" = "AppIcon";
+				"ENABLE_PREVIEWS" = "YES";
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
+			};
+			"baseConfigurationReference" = "50778595AA221B068518C8A3";
+		};
+		"A9661D4A8528EDE8BBA16247" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Release";
+			"buildSettings" = {
+				"CODE_SIGN_STYLE" = "Automatic";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"SWIFT_VERSION" = "5.0";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"SWIFT_EMIT_LOC_STRINGS" = "YES";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "$(APP_BUNDLE_IDENTIFIER).pushupclubtests";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				"TEST_HOST" = "$(BUILT_PRODUCTS_DIR)/PushupClub.app/PushupClub";
+				"BUNDLE_LOADER" = "$(TEST_HOST)";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-O";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf-with-dsym";
+			};
+			"baseConfigurationReference" = "50778595AA221B068518C8A3";
+		};
+		"AEA07C400AE352DE58279EA9" = {
+			"isa" = "PBXFileReference";
+			"explicitFileType" = "wrapper.application";
+			"includeInIndex" = 0;
+			"path" = "PushupClub.app";
+			"sourceTree" = "BUILT_PRODUCTS_DIR";
+		};
+		"B2F22CC3B87FC08963C6D821" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "net.daringfireball.markdown";
+			"name" = "Privacy.md";
+			"path" = "PushupClub/Resources/Privacy.md";
+			"sourceTree" = "<group>";
+		};
+		"B559A9B9314C1A36B9F7ACF9" = {
+			"isa" = "XCSwiftPackageProductDependency";
+			"package" = "3A4A578E569A34F5297C849E";
+			"productName" = "FirebaseCore";
+		};
+		"B80DFEF6967F010B49B28B72" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"name" = "WorkoutHomeView.swift";
+			"path" = "PushupClub/Views/WorkoutHomeView.swift";
+			"sourceTree" = "<group>";
+		};
+		"BAAC67DFE8ECA4A8C120A568" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"name" = "CameraCounter.swift";
+			"path" = "PushupClub/Services/CameraCounter.swift";
+			"sourceTree" = "<group>";
+		};
+		"C1FEC861720209EA4D7C92B2" = {
+			"isa" = "PBXNativeTarget";
+			"buildConfigurationList" = "1585D0C697436D0559EA008B";
+			"buildPhases" = (
+				"132B664FEF4E7C3F8D8CB17E",
+				"1F647313778C4241E549CADF",
+				"27A5DFD18EBAC9F371811297",
+				"5F8EE9B0D0094FE5BC99077B",
+			);
+			"buildRules" = (
+			);
+			"dependencies" = (
+				"A85480A9527F98A0BB1A3FB3",
+			);
+			"name" = "PushupClub";
+			"packageProductDependencies" = (
+				"E07E33C07D0CEB2D6BB190B6",
+				"B559A9B9314C1A36B9F7ACF9",
+				"F8043BD531C93F78551633B0",
+				"830610B77209C11FB328E18C",
+				"01D45A54D5E8386194B31FCE",
+				"E45EF7789EB080CD47E6306A",
+			);
+			"productName" = "PushupClub";
+			"productReference" = "AEA07C400AE352DE58279EA9";
+			"productType" = "com.apple.product-type.application";
+		};
+		"C335E9253763F141CC56EBD2" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "folder.assetcatalog";
+			"name" = "Assets.xcassets";
+			"path" = "PushupClub/Resources/Assets.xcassets";
+			"sourceTree" = "<group>";
+		};
+		"CC0E4ECC839421F5815D58D9" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+				"46CC949DB8D3045249780B68",
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"CF2AF7C4736B6B25879F5821" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"name" = "WorkoutFlowTests.swift";
+			"path" = "PushupClubUITests/WorkoutFlowTests.swift";
+			"sourceTree" = "<group>";
+		};
+		"D3F8E554EEFCA400D7B62FD1" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"name" = "ActiveWorkoutView.swift";
+			"path" = "PushupClub/Views/ActiveWorkoutView.swift";
+			"sourceTree" = "<group>";
+		};
+		"D614F48ABA4E524936450AB1" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "73065A93853EC1D5B44D3B72";
+		};
+		"D8E5373F4B5F2A924B6E589E" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.xml";
+			"name" = "PrivacyInfo.xcprivacy";
+			"path" = "PushupClubWidget/PrivacyInfo.xcprivacy";
+			"sourceTree" = "<group>";
+		};
+		"DB2473FA2A306D8379A5BCE5" = {
+			"isa" = "PBXContainerItemProxy";
+			"containerPortal" = "98F54143AB4E86B28C3AFEE0";
+			"proxyType" = 1;
+			"remoteGlobalIDString" = "C1FEC861720209EA4D7C92B2";
+			"remoteInfo" = "PushupClub";
+		};
+		"DC7D62E96988483593CCDFE4" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"name" = "ClubsView.swift";
+			"path" = "PushupClub/Views/ClubsView.swift";
+			"sourceTree" = "<group>";
+		};
+		"DDF05173B376DE398B5EAD82" = {
+			"isa" = "PBXGroup";
+			"name" = "Widget";
+			"children" = (
+				"E8E4BBA3F1566AF4A930B234",
+				"D8E5373F4B5F2A924B6E589E",
+			);
+			"sourceTree" = "<group>";
+		};
+		"E07E33C07D0CEB2D6BB190B6" = {
+			"isa" = "XCSwiftPackageProductDependency";
+			"package" = "E1823BFFAEB4E505466451C6";
+			"productName" = "PushupCore";
+		};
+		"E1707087DC3F4608846B7476" = {
+			"isa" = "PBXContainerItemProxy";
+			"containerPortal" = "98F54143AB4E86B28C3AFEE0";
+			"proxyType" = 1;
+			"remoteGlobalIDString" = "C1FEC861720209EA4D7C92B2";
+			"remoteInfo" = "PushupClub";
+		};
+		"E1823BFFAEB4E505466451C6" = {
+			"isa" = "XCLocalSwiftPackageReference";
+			"relativePath" = "PushupCore";
+		};
+		"E1DDEF79067362C1F4681086" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"name" = "PersistenceTests.swift";
+			"path" = "PushupClubTests/PersistenceTests.swift";
+			"sourceTree" = "<group>";
+		};
+		"E417F8C421FDCB5B7F0C7755" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"name" = "ReminderService.swift";
+			"path" = "PushupClub/Services/ReminderService.swift";
+			"sourceTree" = "<group>";
+		};
+		"E45EF7789EB080CD47E6306A" = {
+			"isa" = "XCSwiftPackageProductDependency";
+			"package" = "7B0E35EBC7CB7E851D95FB5F";
+			"productName" = "GoogleSignInSwift";
+		};
+		"E4954BB924B4FDCE420397B2" = {
+			"isa" = "PBXSourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+				"493E6B01515E7BDC94651370",
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+		"E6AB32703BDC4DE66726FBAA" = {
+			"isa" = "PBXBuildFile";
+			"productRef" = "B559A9B9314C1A36B9F7ACF9";
+		};
+		"E7F5A772BDD83A3C57FB8C66" = {
+			"isa" = "XCConfigurationList";
+			"buildConfigurations" = (
+				"A3745906E774348F0555557D",
+				"A9661D4A8528EDE8BBA16247",
+			);
+			"defaultConfigurationIsVisible" = 0;
+			"defaultConfigurationName" = "Release";
+		};
+		"E8E4BBA3F1566AF4A930B234" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"name" = "PushupClubWidget.swift";
+			"path" = "PushupClubWidget/PushupClubWidget.swift";
+			"sourceTree" = "<group>";
+		};
+		"E95B846AFF1C244E98293271" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"name" = "PushupClubApp.swift";
+			"path" = "PushupClub/PushupClubApp.swift";
+			"sourceTree" = "<group>";
+		};
+		"E9A8A59424F045096EF09B69" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "17340A38199E1980DCC3F901";
+		};
+		"F3E5D16F28B5E4C0D18C00B9" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "CF2AF7C4736B6B25879F5821";
+		};
+		"F57FC2E39F30D7D3699C18C6" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "A0877DA03E32C3269B70BED5";
+		};
+		"F8043BD531C93F78551633B0" = {
+			"isa" = "XCSwiftPackageProductDependency";
+			"package" = "3A4A578E569A34F5297C849E";
+			"productName" = "FirebaseAuth";
+		};
+		"F903B9F00BCD6493D6ADF09B" = {
+			"isa" = "XCBuildConfiguration";
+			"name" = "Debug";
+			"buildSettings" = {
+				"CODE_SIGN_STYLE" = "Automatic";
+				"PRODUCT_NAME" = "$(TARGET_NAME)";
+				"SWIFT_VERSION" = "5.0";
+				"TARGETED_DEVICE_FAMILY" = "1,2";
+				"IPHONEOS_DEPLOYMENT_TARGET" = "17.0";
+				"SWIFT_EMIT_LOC_STRINGS" = "YES";
+				"PRODUCT_BUNDLE_IDENTIFIER" = "$(APP_BUNDLE_IDENTIFIER).pushupclubuitests";
+				"GENERATE_INFOPLIST_FILE" = "YES";
+				"LD_RUNPATH_SEARCH_PATHS" = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				"TEST_TARGET_NAME" = "PushupClub";
+				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
+				"DEBUG_INFORMATION_FORMAT" = "dwarf";
+				"ONLY_ACTIVE_ARCH" = "YES";
+				"ENABLE_TESTABILITY" = "YES";
+				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "$(inherited) DEBUG";
+				"GCC_PREPROCESSOR_DEFINITIONS" = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+			};
+			"baseConfigurationReference" = "50778595AA221B068518C8A3";
+		};
+		"FB516240E8C8A167543DBB76" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "sourcecode.swift";
+			"name" = "HistoryView.swift";
+			"path" = "PushupClub/Views/HistoryView.swift";
+			"sourceTree" = "<group>";
+		};
+		"FBBC260AE7871F7626885163" = {
+			"isa" = "PBXBuildFile";
+			"productRef" = "19A76ECAD6E7799BFA9AC164";
+		};
+		"FC13428D62183FB56428DDC4" = {
+			"isa" = "PBXResourcesBuildPhase";
+			"buildActionMask" = 2147483647;
+			"files" = (
+				"992CBA11084A6B5FCE09D03F",
+			);
+			"runOnlyForDeploymentPostprocessing" = 0;
+		};
+	};
+	"rootObject" = "98F54143AB4E86B28C3AFEE0";
+}

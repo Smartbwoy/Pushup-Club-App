@@ -1,0 +1,46 @@
+[
+  {
+    "id": "beginner",
+    "sets": [
+      5,
+      5,
+      4,
+      4,
+      3
+    ],
+    "restTimeSeconds": 45
+  },
+  {
+    "id": "fat_loss",
+    "sets": [
+      15,
+      12,
+      10,
+      8,
+      12
+    ],
+    "restTimeSeconds": 20
+  },
+  {
+    "id": "military_prep",
+    "sets": [
+      25,
+      20,
+      15,
+      15,
+      10
+    ],
+    "restTimeSeconds": 30
+  },
+  {
+    "id": "challenge_100",
+    "sets": [
+      30,
+      25,
+      20,
+      15,
+      10
+    ],
+    "restTimeSeconds": 60
+  }
+]
