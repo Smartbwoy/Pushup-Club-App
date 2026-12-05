@@ -20,6 +20,8 @@ import com.example.data.cloud.ClubNicknameStore
 import com.example.data.cloud.ClubRepository
 import com.example.data.cloud.ClubSyncWorker
 import com.example.data.db.AppDatabase
+import com.example.data.model.AchievementBadge
+import com.example.data.model.AchievementBadgeEvaluator
 import com.example.data.model.ChallengeGoal
 import com.example.data.model.DailyPlan
 import com.example.data.model.TrainingProgram
@@ -149,6 +151,23 @@ class WorkoutViewModel(application: Application) : AndroidViewModel(application)
     val weeklyPushUps: StateFlow<Int> = sessions.map { list ->
         WorkoutRepository.calculateWeeklyPushUps(list)
     }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0)
+
+    val todayPushUps: StateFlow<Int> = sessions.map { list ->
+        WorkoutRepository.calculateTodayPushUps(list)
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), 0)
+
+    val achievementBadges: StateFlow<List<AchievementBadge>> = combine(
+        sessions,
+        currentStreak,
+        goals
+    ) { sessionList, streakDays, goalList ->
+        val completedIds = goalList.filter { it.isCompleted }.map { it.id }.toSet()
+        AchievementBadgeEvaluator.evaluateBadges(
+            sessions = sessionList,
+            currentStreak = streakDays,
+            completedGoalIds = completedIds
+        )
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(5000), emptyList())
 
     val thirtyDayChallengeState: StateFlow<ThirtyDayChallengeState> = challengeManager.state
     val adaptiveMultipliers: StateFlow<Map<String, Float>> = adaptiveProgramManager.multipliers
@@ -745,13 +764,34 @@ class WorkoutViewModel(application: Application) : AndroidViewModel(application)
         }
     }
 
-    fun updatePreferences(weeklyTarget: Int, voiceEnabled: Boolean, notificationsEnabled: Boolean) {
+    fun updateDailyTarget(target: Int) {
+        val clamped = target.coerceIn(
+            UserPreferences.MIN_DAILY_TARGET,
+            UserPreferences.MAX_DAILY_TARGET
+        )
+        viewModelScope.launch {
+            val current = preferences.value ?: repository.getUserPreferencesSync() ?: UserPreferences()
+            repository.updateUserPreferences(current.copy(dailyTarget = clamped))
+            WorkoutWidgetProvider.updateAllWidgets(getApplication())
+        }
+    }
+
+    fun updatePreferences(
+        weeklyTarget: Int,
+        voiceEnabled: Boolean,
+        notificationsEnabled: Boolean,
+        dailyTarget: Int? = null
+    ) {
         viewModelScope.launch {
             val current = preferences.value ?: repository.getUserPreferencesSync() ?: UserPreferences()
             val updated = current.copy(
                 weeklyTarget = weeklyTarget,
                 voiceCoachEnabled = voiceEnabled,
-                notificationsEnabled = notificationsEnabled
+                notificationsEnabled = notificationsEnabled,
+                dailyTarget = dailyTarget?.coerceIn(
+                    UserPreferences.MIN_DAILY_TARGET,
+                    UserPreferences.MAX_DAILY_TARGET
+                ) ?: current.dailyTarget
             )
             repository.updateUserPreferences(updated)
             val allPlans = repository.getAllDailyPlansSync()

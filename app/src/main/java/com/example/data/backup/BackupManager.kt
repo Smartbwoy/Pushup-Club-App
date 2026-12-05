@@ -40,6 +40,7 @@ object BackupManager {
                 put("hasCompletedOnboarding", preferences.hasCompletedOnboarding)
                 put("experienceLevel", preferences.experienceLevel)
                 put("preferredCounterMode", preferences.preferredCounterMode)
+                put("dailyTarget", preferences.dailyTarget)
             })
 
             put("dailyPlans", JSONArray().apply {
@@ -101,7 +102,9 @@ object BackupManager {
                 notificationsEnabled = prefsObj.optBoolean("notificationsEnabled", false),
                 hasCompletedOnboarding = true,
                 experienceLevel = prefsObj.optString("experienceLevel", "Beginner"),
-                preferredCounterMode = prefsObj.optString("preferredCounterMode", UserPreferences.COUNTER_MODE_TAP)
+                preferredCounterMode = prefsObj.optString("preferredCounterMode", UserPreferences.COUNTER_MODE_TAP),
+                dailyTarget = prefsObj.optInt("dailyTarget", UserPreferences.DEFAULT_DAILY_TARGET)
+                    .coerceIn(UserPreferences.MIN_DAILY_TARGET, UserPreferences.MAX_DAILY_TARGET)
             )
 
             val plansArray = root.optJSONArray("dailyPlans") ?: JSONArray()

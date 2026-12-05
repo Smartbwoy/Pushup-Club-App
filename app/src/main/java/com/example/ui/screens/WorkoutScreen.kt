@@ -8,6 +8,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.core.RepeatMode
 import androidx.compose.animation.core.animateFloat
+import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.rememberInfiniteTransition
 import androidx.compose.animation.core.tween
@@ -21,11 +22,14 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -45,7 +49,9 @@ import androidx.compose.material.icons.filled.Close
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.CheckCircle
 import androidx.compose.material.icons.filled.DirectionsRun
+import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.FitnessCenter
+import androidx.compose.material.icons.filled.Flag
 import androidx.compose.material.icons.filled.Lightbulb
 import androidx.compose.material.icons.filled.Mic
 import androidx.compose.material.icons.filled.MicOff
@@ -64,6 +70,7 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
@@ -94,6 +101,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
@@ -102,11 +110,14 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
+import com.example.R
 import com.example.data.adaptive.AdaptiveProgramManager
 import com.example.data.model.TrainingProgram
 import com.example.data.model.UserPreferences
+import com.example.data.repository.DailyTargetProgress
 import com.example.data.repository.WorkoutRepository
 import com.example.ui.WorkoutViewModel
+import com.example.ui.components.AchievementBadgesShowcase
 import com.example.ui.components.CameraRepCounterView
 import com.example.ui.components.SensorCalibrationDialog
 import com.example.ui.components.ShareCardType
@@ -131,19 +142,26 @@ fun WorkoutScreen(
 ) {
     val totalPushups by viewModel.totalPushUps.collectAsState()
     val weeklyPushups by viewModel.weeklyPushUps.collectAsState()
+    val todayPushups by viewModel.todayPushUps.collectAsState()
     val streak by viewModel.currentStreak.collectAsState()
     val best by viewModel.personalBest.collectAsState()
     val preferences by viewModel.preferences.collectAsState()
     val workoutState by viewModel.workoutState.collectAsState()
     val challengeState by viewModel.thirtyDayChallengeState.collectAsState()
     val adaptiveMultipliers by viewModel.adaptiveMultipliers.collectAsState()
+    val achievementBadges by viewModel.achievementBadges.collectAsState()
 
     val targetWeekly = preferences?.weeklyTarget ?: 100
+    val targetDaily = preferences?.dailyTarget ?: UserPreferences.DEFAULT_DAILY_TARGET
+    val dailyProgress = remember(todayPushups, targetDaily) {
+        WorkoutRepository.calculateDailyProgress(todayPushups, targetDaily)
+    }
     val progressPercent = if (targetWeekly > 0) {
         (weeklyPushups.toFloat() / targetWeekly.toFloat()).coerceIn(0f, 1f)
     } else 0f
 
     var showManualDialog by remember { mutableStateOf(false) }
+    var showDailyTargetDialog by remember { mutableStateOf(false) }
     var showShareDialog by remember { mutableStateOf(false) }
     var homeCameraHint by remember { mutableStateOf<String?>(null) }
 
@@ -294,6 +312,14 @@ fun WorkoutScreen(
                         modifier = Modifier.weight(1f)
                     )
                 }
+            }
+
+            // Daily Push-Up Target Card
+            item {
+                DailyTargetProgressCard(
+                    progress = dailyProgress,
+                    onEditTarget = { showDailyTargetDialog = true }
+                )
             }
 
             // Weekly Goal Indicator Card
@@ -593,6 +619,11 @@ fun WorkoutScreen(
                 )
             }
 
+            // Earned Achievement Badges Showcase
+            item {
+                AchievementBadgesShowcase(badges = achievementBadges)
+            }
+
             // Quick Guides / Built-in Guided Programs Header
             item {
                 Row(
@@ -637,6 +668,17 @@ fun WorkoutScreen(
                 onSave = { reps, sets ->
                     viewModel.logManualCount(reps, sets)
                     showManualDialog = false
+                }
+            )
+        }
+
+        if (showDailyTargetDialog) {
+            DailyTargetGoalDialog(
+                currentTarget = targetDaily,
+                onDismiss = { showDailyTargetDialog = false },
+                onSave = { newTarget ->
+                    viewModel.updateDailyTarget(newTarget)
+                    showDailyTargetDialog = false
                 }
             )
         }
@@ -717,6 +759,332 @@ fun StatMetricCard(
                 fontSize = 11.sp,
                 color = TextGray
             )
+        }
+    }
+}
+
+@Composable
+fun DailyTargetProgressCard(
+    progress: DailyTargetProgress,
+    onEditTarget: () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val animatedFraction by animateFloatAsState(
+        targetValue = progress.fraction,
+        animationSpec = tween(durationMillis = 500),
+        label = "daily_target_progress_anim"
+    )
+    val accent = if (progress.isGoalReached) NeonGreen else AquaBlue
+
+    Card(
+        modifier = modifier
+            .fillMaxWidth()
+            .testTag("daily_target_card"),
+        colors = CardDefaults.cardColors(containerColor = CardSurface),
+        shape = RoundedCornerShape(20.dp),
+        border = BorderStroke(
+            width = 1.dp,
+            color = if (progress.isGoalReached) NeonGreen.copy(0.4f) else AquaBlue.copy(0.22f)
+        )
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(16.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(34.dp)
+                            .background(accent.copy(0.14f), CircleShape),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Flag,
+                            contentDescription = null,
+                            tint = accent,
+                            modifier = Modifier.size(18.dp)
+                        )
+                    }
+                    Column {
+                        Text(
+                            text = stringResource(R.string.daily_target_title),
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Black,
+                            color = accent,
+                            letterSpacing = 0.8.sp
+                        )
+                        Text(
+                            text = if (progress.isGoalReached) {
+                                "${progress.percent}% • ${stringResource(R.string.daily_target_goal_reached)}"
+                            } else {
+                                "${progress.percent}% COMPLETED"
+                            },
+                            fontSize = 10.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = if (progress.isGoalReached) NeonGreen else TextGray,
+                            modifier = Modifier.testTag("daily_target_percent_label")
+                        )
+                    }
+                }
+
+                OutlinedButton(
+                    onClick = onEditTarget,
+                    modifier = Modifier
+                        .heightIn(min = 48.dp)
+                        .testTag("edit_daily_target_button"),
+                    shape = RoundedCornerShape(12.dp),
+                    border = BorderStroke(1.dp, accent.copy(0.45f)),
+                    contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
+                ) {
+                    Icon(
+                        imageVector = Icons.Default.Edit,
+                        contentDescription = null,
+                        tint = accent,
+                        modifier = Modifier.size(15.dp)
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = stringResource(R.string.daily_target_set_goal),
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = TextWhite
+                    )
+                }
+            }
+
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.Bottom
+            ) {
+                Row(verticalAlignment = Alignment.Bottom) {
+                    Text(
+                        text = "${progress.completedReps}",
+                        fontSize = 30.sp,
+                        fontWeight = FontWeight.Black,
+                        color = TextWhite,
+                        lineHeight = 30.sp,
+                        modifier = Modifier.testTag("daily_target_completed_value")
+                    )
+                    Spacer(modifier = Modifier.width(6.dp))
+                    Text(
+                        text = "/ ${progress.targetReps} reps",
+                        fontSize = 14.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = TextGray,
+                        modifier = Modifier
+                            .padding(bottom = 3.dp)
+                            .testTag("daily_target_goal_value")
+                    )
+                }
+
+                Text(
+                    text = if (progress.isGoalReached) {
+                        if (progress.bonusReps > 0) {
+                            stringResource(R.string.daily_target_bonus, progress.bonusReps)
+                        } else {
+                            stringResource(R.string.daily_target_goal_reached)
+                        }
+                    } else {
+                        stringResource(R.string.daily_target_remaining, progress.remainingReps)
+                    },
+                    fontSize = 12.sp,
+                    fontWeight = FontWeight.SemiBold,
+                    color = if (progress.isGoalReached) NeonGreen else AquaBlue
+                )
+            }
+
+            val progressDescription = "${progress.completedReps} of ${progress.targetReps} daily push-ups completed, ${progress.percent} percent"
+            Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                LinearProgressIndicator(
+                    progress = { animatedFraction },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(10.dp)
+                        .clip(RoundedCornerShape(5.dp))
+                        .testTag("daily_target_progress_bar")
+                        .semantics { contentDescription = progressDescription },
+                    color = accent,
+                    trackColor = CardSurfaceElevated,
+                    strokeCap = StrokeCap.Round
+                )
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "${progress.percent}% of daily goal",
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = accent,
+                        modifier = Modifier.testTag("daily_target_progress_percent")
+                    )
+                    Text(
+                        text = "${progress.completedReps} / ${progress.targetReps}",
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Medium,
+                        color = TextGray
+                    )
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun DailyTargetGoalDialog(
+    currentTarget: Int,
+    onDismiss: () -> Unit,
+    onSave: (Int) -> Unit
+) {
+    var targetInput by remember(currentTarget) { mutableStateOf(currentTarget.toString()) }
+    var errorText by remember { mutableStateOf("") }
+    val invalidErrorMsg = stringResource(R.string.daily_target_error_invalid)
+
+    androidx.compose.ui.window.Dialog(onDismissRequest = onDismiss) {
+        Surface(
+            shape = RoundedCornerShape(20.dp),
+            color = CardSurfaceElevated,
+            border = BorderStroke(1.dp, NeonGreen.copy(0.35f)),
+            modifier = Modifier.fillMaxWidth()
+        ) {
+            Column(
+                modifier = Modifier.padding(22.dp),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                Text(
+                    text = stringResource(R.string.daily_target_dialog_title),
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Black,
+                    color = TextWhite,
+                    textAlign = TextAlign.Center
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = stringResource(R.string.daily_target_dialog_subtitle),
+                    fontSize = 12.sp,
+                    color = TextGray,
+                    textAlign = TextAlign.Center
+                )
+                Spacer(modifier = Modifier.height(16.dp))
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    listOf(15, 25, 50, 75, 100).forEach { preset ->
+                        val isSelected = targetInput == preset.toString()
+                        OutlinedButton(
+                            onClick = {
+                                targetInput = preset.toString()
+                                errorText = ""
+                            },
+                            modifier = Modifier
+                                .weight(1f)
+                                .heightIn(min = 48.dp)
+                                .testTag("daily_target_preset_$preset"),
+                            shape = RoundedCornerShape(10.dp),
+                            contentPadding = PaddingValues(horizontal = 4.dp, vertical = 8.dp),
+                            border = BorderStroke(
+                                1.dp,
+                                if (isSelected) NeonGreen else Color.White.copy(0.15f)
+                            )
+                        ) {
+                            Text(
+                                text = "$preset",
+                                fontSize = 12.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = if (isSelected) NeonGreen else TextWhite,
+                                maxLines = 1
+                            )
+                        }
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(14.dp))
+
+                OutlinedTextField(
+                    value = targetInput,
+                    onValueChange = {
+                        targetInput = it.filter { ch -> ch.isDigit() }
+                        errorText = ""
+                    },
+                    label = { Text(stringResource(R.string.daily_target_input_label)) },
+                    singleLine = true,
+                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = NeonGreen,
+                        unfocusedBorderColor = Color.White.copy(0.15f),
+                        focusedLabelColor = NeonGreen
+                    ),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("daily_target_input")
+                )
+
+                if (errorText.isNotEmpty()) {
+                    Text(
+                        text = errorText,
+                        color = FireOrange,
+                        fontSize = 12.sp,
+                        modifier = Modifier.padding(top = 8.dp),
+                        textAlign = TextAlign.Center
+                    )
+                }
+
+                Spacer(modifier = Modifier.height(20.dp))
+
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    OutlinedButton(
+                        onClick = onDismiss,
+                        modifier = Modifier
+                            .weight(1f)
+                            .heightIn(min = 48.dp),
+                        shape = RoundedCornerShape(12.dp),
+                        border = BorderStroke(1.dp, Color.White.copy(0.2f))
+                    ) {
+                        Text("Cancel", color = TextWhite)
+                    }
+
+                    Button(
+                        onClick = {
+                            val parsed = targetInput.toIntOrNull()
+                            if (parsed == null || parsed < UserPreferences.MIN_DAILY_TARGET || parsed > UserPreferences.MAX_DAILY_TARGET) {
+                                errorText = invalidErrorMsg
+                            } else {
+                                onSave(parsed)
+                            }
+                        },
+                        colors = ButtonDefaults.buttonColors(containerColor = NeonGreen),
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier
+                            .weight(1f)
+                            .heightIn(min = 48.dp)
+                            .testTag("save_daily_target_button")
+                    ) {
+                        Text(
+                            text = stringResource(R.string.daily_target_save),
+                            color = Color(0xFF003818),
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+            }
         }
     }
 }

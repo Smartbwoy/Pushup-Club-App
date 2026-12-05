@@ -32,4 +32,26 @@
     <string name="privacy_summary_offline">Solo workouts, goals, schedules, and milestones stay locally on your device in Room (excluded from cloud Auto Backup unless you export a JSON backup).</string>
     <string name="privacy_summary_camera">Optional Front-Camera Optical Mode analyzes frame luminance in memory on-device only. No photos or video frames are ever saved or uploaded.</string>
     <string name="privacy_summary_clubs">Optional Clubs use Google Sign-In and Cloud Firestore to sync your chosen nickname, club memberships, and aggregate push-up totals.</string>
+
+    <!-- Daily Push-Up Target -->
+    <string name="daily_target_title">TODAY\'S TARGET</string>
+    <string name="daily_target_set_goal">Set Goal</string>
+    <string name="daily_target_goal_reached">GOAL HIT</string>
+    <string name="daily_target_remaining">%1$d left today</string>
+    <string name="daily_target_bonus">+%1$d bonus reps</string>
+    <string name="daily_target_dialog_title">Set Daily Push-Up Target</string>
+    <string name="daily_target_dialog_subtitle">Choose how many push-ups to aim for each day.</string>
+    <string name="daily_target_input_label">Daily target (reps)</string>
+    <string name="daily_target_error_invalid">Enter a target between 1 and 10,000 push-ups.</string>
+    <string name="daily_target_save">Save Goal</string>
+    <string name="daily_target_settings_title">Daily Push-Up Target</string>
+    <string name="daily_target_settings_subtitle">Daily rep goal shown on your main screen</string>
+
+    <!-- Achievement Badges Showcase -->
+    <string name="achievement_badges_title">EARNED BADGES</string>
+    <string name="achievement_badges_count">%1$d / %2$d EARNED</string>
+    <string name="achievement_badges_empty_hint">Finish a workout to unlock your first milestone badge.</string>
+    <string name="achievement_badge_earned_status">EARNED</string>
+    <string name="achievement_badge_locked_status">IN PROGRESS</string>
+    <string name="achievement_badge_close">Close</string>
 </resources>

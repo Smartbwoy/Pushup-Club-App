@@ -57,6 +57,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.data.model.ChallengeGoal
 import com.example.ui.WorkoutViewModel
+import com.example.ui.components.AchievementBadgesShowcase
 import com.example.ui.components.ShareCardType
 import com.example.ui.components.ShareProgressDialog
 import com.example.ui.theme.AquaBlue
@@ -82,6 +83,7 @@ fun AchievementsScreen(
     val streak by viewModel.currentStreak.collectAsState()
     val personalBest by viewModel.personalBest.collectAsState()
     val preferences by viewModel.preferences.collectAsState()
+    val achievementBadges by viewModel.achievementBadges.collectAsState()
 
     var selectedFilter by remember { mutableStateOf(0) } // 0 = All, 1 = Unlocked, 2 = Locked
     var showShareDialog by remember { mutableStateOf(false) }
@@ -232,6 +234,11 @@ fun AchievementsScreen(
                             }
                         }
                     }
+                }
+
+                // Earned Achievement Badges Showcase
+                item {
+                    AchievementBadgesShowcase(badges = achievementBadges)
                 }
 
                 // Filter chips

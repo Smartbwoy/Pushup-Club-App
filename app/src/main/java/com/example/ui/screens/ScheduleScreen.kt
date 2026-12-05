@@ -69,6 +69,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
@@ -76,9 +77,11 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
+import com.example.R
 import com.example.data.backup.BackupManager
 import com.example.data.backup.BackupPayload
 import com.example.data.model.DailyPlan
+import com.example.data.model.UserPreferences
 import com.example.notifications.ReminderScheduler
 import com.example.ui.WorkoutViewModel
 import com.example.ui.components.AppInfoPrivacyDialog
@@ -107,6 +110,7 @@ fun ScheduleScreen(
     val milestones by viewModel.milestones.collectAsState()
     val suggestedTrainingTime by viewModel.suggestedTrainingTime.collectAsState()
 
+    var dailyTargetInput by remember { mutableStateOf("") }
     var weeklyTargetInput by remember { mutableStateOf("") }
     var voiceCoachEnabled by remember { mutableStateOf(false) }
     var notificationsEnabled by remember { mutableStateOf(false) }
@@ -125,6 +129,7 @@ fun ScheduleScreen(
     // Synchronize local states cleanly when DB updates
     LaunchedEffect(preferences) {
         preferences?.let { prefs ->
+            dailyTargetInput = prefs.dailyTarget.toString()
             weeklyTargetInput = prefs.weeklyTarget.toString()
             voiceCoachEnabled = prefs.voiceCoachEnabled
             notificationsEnabled = prefs.notificationsEnabled
@@ -346,6 +351,51 @@ fun ScheduleScreen(
                             }
 
                             Spacer(modifier = Modifier.height(14.dp))
+
+                            // Daily Push-Up Target Textbox
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.SpaceBetween
+                            ) {
+                                Column(modifier = Modifier.weight(1f)) {
+                                    Text(
+                                        text = stringResource(R.string.daily_target_settings_title),
+                                        fontSize = 13.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = TextWhite
+                                    )
+                                    Text(
+                                        text = stringResource(R.string.daily_target_settings_subtitle),
+                                        fontSize = 11.sp,
+                                        color = TextGray
+                                    )
+                                }
+
+                                OutlinedTextField(
+                                    value = dailyTargetInput,
+                                    onValueChange = {
+                                        val digits = it.filter { ch -> ch.isDigit() }
+                                        dailyTargetInput = digits
+                                        val valInt = digits.toIntOrNull()
+                                        if (valInt != null && valInt in UserPreferences.MIN_DAILY_TARGET..UserPreferences.MAX_DAILY_TARGET) {
+                                            viewModel.updateDailyTarget(valInt)
+                                        }
+                                    },
+                                    singleLine = true,
+                                    textStyle = MaterialTheme.typography.bodyLarge.copy(color = AquaBlue, fontWeight = FontWeight.Black),
+                                    keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                                    modifier = Modifier
+                                        .width(96.dp)
+                                        .testTag("settings_daily_target_edit"),
+                                    colors = OutlinedTextFieldDefaults.colors(
+                                        focusedBorderColor = AquaBlue,
+                                        unfocusedBorderColor = Color.White.copy(0.15f)
+                                    )
+                                )
+                            }
+
+                            HorizontalDivider(modifier = Modifier.padding(vertical = 12.dp), color = Color.White.copy(0.06f))
 
                             // Weekly Target Textbox
                             Row(

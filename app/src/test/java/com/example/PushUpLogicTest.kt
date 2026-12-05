@@ -3,6 +3,7 @@ package com.example
 import com.example.data.adaptive.AdaptiveProgramManager
 import com.example.data.challenge.ThirtyDayChallengeManager
 import com.example.data.db.WorkoutDao
+import com.example.data.model.AchievementBadgeEvaluator
 import com.example.data.model.ChallengeGoal
 import com.example.data.model.DailyPlan
 import com.example.data.model.TrainingProgram
@@ -329,5 +330,82 @@ class PushUpLogicTest {
         assertEquals(false, calDone.isCalibrating)
         assertTrue(calDone.calibrationJustCompleted)
         assertTrue(calDone.isTooDark)
+    }
+
+    @Test
+    fun `calculateDailyProgress computes fraction, remaining, and bonus reps accurately`() {
+        val zero = WorkoutRepository.calculateDailyProgress(todayPushUps = 0, dailyTarget = 25)
+        assertEquals(0, zero.completedReps)
+        assertEquals(25, zero.targetReps)
+        assertEquals(0f, zero.fraction, 0.001f)
+        assertEquals(0, zero.percent)
+        assertEquals(25, zero.remainingReps)
+        assertEquals(0, zero.bonusReps)
+        assertEquals(false, zero.isGoalReached)
+
+        val partial = WorkoutRepository.calculateDailyProgress(todayPushUps = 15, dailyTarget = 30)
+        assertEquals(0.5f, partial.fraction, 0.001f)
+        assertEquals(50, partial.percent)
+        assertEquals(15, partial.remainingReps)
+        assertEquals(0, partial.bonusReps)
+        assertEquals(false, partial.isGoalReached)
+
+        val reached = WorkoutRepository.calculateDailyProgress(todayPushUps = 25, dailyTarget = 25)
+        assertEquals(1f, reached.fraction, 0.001f)
+        assertEquals(100, reached.percent)
+        assertEquals(0, reached.remainingReps)
+        assertEquals(0, reached.bonusReps)
+        assertEquals(true, reached.isGoalReached)
+
+        val exceeded = WorkoutRepository.calculateDailyProgress(todayPushUps = 40, dailyTarget = 25)
+        assertEquals(1f, exceeded.fraction, 0.001f)
+        assertEquals(100, exceeded.percent)
+        assertEquals(0, exceeded.remainingReps)
+        assertEquals(15, exceeded.bonusReps)
+        assertEquals(true, exceeded.isGoalReached)
+
+        val rounded = WorkoutRepository.calculateDailyProgress(todayPushUps = 29, dailyTarget = 100)
+        assertEquals(0.29f, rounded.fraction, 0.001f)
+        assertEquals(29, rounded.percent)
+    }
+
+    @Test
+    fun `achievement badge evaluator unlocks 100 in a day and 7 day streak milestones`() {
+        val dayCal = Calendar.getInstance().apply {
+            set(2026, Calendar.NOVEMBER, 26, 8, 0, 0)
+            set(Calendar.MILLISECOND, 0)
+        }
+        val morning = dayCal.timeInMillis
+        val evening = morning + 10L * 60L * 60L * 1000L
+
+        val sessions = listOf(
+            WorkoutSession(totalPushUps = 45, setsCount = 3, repsListString = "15,15,15", restTimeSeconds = 30, timestamp = morning),
+            WorkoutSession(totalPushUps = 60, setsCount = 3, repsListString = "20,20,20", restTimeSeconds = 30, timestamp = evening)
+        )
+
+        val badges = AchievementBadgeEvaluator.evaluateBadges(
+            sessions = sessions,
+            currentStreak = 7
+        )
+
+        val daily100 = badges.first { it.id == "daily_100" }
+        assertTrue(daily100.isEarned)
+        assertEquals(100, daily100.currentValue)
+
+        val streak7 = badges.first { it.id == "streak_7" }
+        assertTrue(streak7.isEarned)
+        assertEquals(7, streak7.currentValue)
+
+        val single50 = badges.first { it.id == "single_50" }
+        assertTrue(single50.isEarned)
+
+        val daily200 = badges.first { it.id == "daily_200" }
+        assertEquals(false, daily200.isEarned)
+        assertEquals(105, daily200.currentValue)
+
+        // Earned badges appear before locked badges
+        val firstLockedIndex = badges.indexOfFirst { !it.isEarned }
+        val lastEarnedIndex = badges.indexOfLast { it.isEarned }
+        assertTrue(lastEarnedIndex in 0 until firstLockedIndex)
     }
 }

@@ -18,3 +18,9 @@ val AquaBlue = Color(0xFF00E5FF)            // Electric Cyan (weekly goals, seco
 val TextWhite = Color(0xFFF8FAFC)           // Primary crisp text
 val TextGray = Color(0xFFBCC7D8)            // High-contrast secondary labels & subheaders
 val TextMuted = Color(0xFF93A3B8)           // Accessible muted captions & hints
+
+// Achievement Badge Tier Colors
+val BadgeBronze = Color(0xFFFF9E40)
+val BadgeSilver = Color(0xFF90CAF9)
+val BadgeGold = Color(0xFFFFD54F)
+val BadgePlatinum = Color(0xFFB388FF)

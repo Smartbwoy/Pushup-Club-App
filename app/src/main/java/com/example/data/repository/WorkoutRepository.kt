@@ -14,6 +14,17 @@ import java.text.SimpleDateFormat
 import java.util.Calendar
 import java.util.Date
 import java.util.Locale
+import kotlin.math.roundToInt
+
+data class DailyTargetProgress(
+    val completedReps: Int,
+    val targetReps: Int,
+    val fraction: Float,
+    val percent: Int,
+    val remainingReps: Int,
+    val bonusReps: Int,
+    val isGoalReached: Boolean
+)
 
 class WorkoutRepository(private val workoutDao: WorkoutDao) {
     private val initMutex = Mutex()
@@ -39,7 +50,8 @@ class WorkoutRepository(private val workoutDao: WorkoutDao) {
                         notificationsEnabled = false,
                         hasCompletedOnboarding = false,
                         experienceLevel = "Beginner",
-                        preferredCounterMode = UserPreferences.COUNTER_MODE_TAP
+                        preferredCounterMode = UserPreferences.COUNTER_MODE_TAP,
+                        dailyTarget = UserPreferences.DEFAULT_DAILY_TARGET
                     )
                 )
 
@@ -148,10 +160,15 @@ class WorkoutRepository(private val workoutDao: WorkoutDao) {
         preferredCounterMode: String = UserPreferences.COUNTER_MODE_TAP
     ) {
         ensureInitialized()
+        val activeDayCount = enabledDays.size.coerceAtLeast(1)
+        val safeWeekly = weeklyTarget.coerceAtLeast(10)
+        val derivedDailyTarget = ((safeWeekly + activeDayCount - 1) / activeDayCount)
+            .coerceIn(10, UserPreferences.MAX_DAILY_TARGET)
         val current = workoutDao.getUserPreferences() ?: UserPreferences()
         workoutDao.insertUserPreferences(
             current.copy(
-                weeklyTarget = weeklyTarget.coerceAtLeast(10),
+                weeklyTarget = safeWeekly,
+                dailyTarget = derivedDailyTarget,
                 experienceLevel = experienceLevel,
                 voiceCoachEnabled = voiceCoachEnabled,
                 notificationsEnabled = notificationsEnabled,
@@ -161,8 +178,7 @@ class WorkoutRepository(private val workoutDao: WorkoutDao) {
         )
 
         val existingPlans = workoutDao.getAllDailyPlansSync()
-        val activeDayCount = enabledDays.size.coerceAtLeast(1)
-        val perDayTargets = splitRepsAcrossSets(weeklyTarget.coerceAtLeast(10), activeDayCount)
+        val perDayTargets = splitRepsAcrossSets(safeWeekly, activeDayCount)
         var targetIdx = 0
 
         val updatedPlans = existingPlans.map { plan ->
@@ -329,6 +345,31 @@ class WorkoutRepository(private val workoutDao: WorkoutDao) {
             return sessions
                 .filter { keySdf.format(Date(it.timestamp)) == todayKey }
                 .sumOf { it.totalPushUps }
+        }
+
+        fun calculateDailyProgress(
+            todayPushUps: Int,
+            dailyTarget: Int
+        ): DailyTargetProgress {
+            val safeCompleted = todayPushUps.coerceAtLeast(0)
+            val safeTarget = dailyTarget.coerceIn(
+                UserPreferences.MIN_DAILY_TARGET,
+                UserPreferences.MAX_DAILY_TARGET
+            )
+            val rawFraction = safeCompleted.toFloat() / safeTarget.toFloat()
+            val clampedFraction = rawFraction.coerceIn(0f, 1f)
+            val percent = (clampedFraction * 100f).roundToInt()
+            val remaining = (safeTarget - safeCompleted).coerceAtLeast(0)
+            val bonus = (safeCompleted - safeTarget).coerceAtLeast(0)
+            return DailyTargetProgress(
+                completedReps = safeCompleted,
+                targetReps = safeTarget,
+                fraction = clampedFraction,
+                percent = percent,
+                remainingReps = remaining,
+                bonusReps = bonus,
+                isGoalReached = safeCompleted >= safeTarget
+            )
         }
 
         /**
