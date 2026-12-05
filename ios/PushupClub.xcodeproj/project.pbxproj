@@ -162,6 +162,7 @@
 				"ENABLE_USER_SCRIPT_SANDBOXING" = "YES";
 				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
 				"DEBUG_INFORMATION_FORMAT" = "dwarf";
+				"ONLY_ACTIVE_ARCH" = "YES";
 				"ENABLE_TESTABILITY" = "YES";
 				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "$(inherited) DEBUG";
 				"GCC_PREPROCESSOR_DEFINITIONS" = (
@@ -601,6 +602,7 @@
 				);
 				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
 				"DEBUG_INFORMATION_FORMAT" = "dwarf";
+				"ONLY_ACTIVE_ARCH" = "YES";
 				"ENABLE_TESTABILITY" = "YES";
 				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "$(inherited) DEBUG";
 				"GCC_PREPROCESSOR_DEFINITIONS" = (
@@ -632,6 +634,7 @@
 				);
 				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
 				"DEBUG_INFORMATION_FORMAT" = "dwarf";
+				"ONLY_ACTIVE_ARCH" = "YES";
 				"ENABLE_TESTABILITY" = "YES";
 				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "$(inherited) DEBUG";
 				"GCC_PREPROCESSOR_DEFINITIONS" = (
@@ -654,10 +657,6 @@
 			"includeInIndex" = 0;
 			"path" = "PushupClubWidget.appex";
 			"sourceTree" = "BUILT_PRODUCTS_DIR";
-		};
-		"98D3D7482280E46ACB169A9A" = {
-			"isa" = "PBXBuildFile";
-			"fileRef" = "3C48BCB56C4BAFA19E9B003E";
 		};
 		"98F54143AB4E86B28C3AFEE0" = {
 			"isa" = "PBXProject";
@@ -703,6 +702,10 @@
 				"85DD5D7A9D230CE9D86E0A94",
 			);
 		};
+		"992CBA11084A6B5FCE09D03F" = {
+			"isa" = "PBXBuildFile";
+			"fileRef" = "D8E5373F4B5F2A924B6E589E";
+		};
 		"9AB9E6398FC9A6A061ECAD43" = {
 			"isa" = "PBXFileReference";
 			"lastKnownFileType" = "text";
@@ -742,6 +745,7 @@
 				"BUNDLE_LOADER" = "$(TEST_HOST)";
 				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
 				"DEBUG_INFORMATION_FORMAT" = "dwarf";
+				"ONLY_ACTIVE_ARCH" = "YES";
 				"ENABLE_TESTABILITY" = "YES";
 				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "$(inherited) DEBUG";
 				"GCC_PREPROCESSOR_DEFINITIONS" = (
@@ -898,6 +902,13 @@
 			"isa" = "PBXBuildFile";
 			"fileRef" = "73065A93853EC1D5B44D3B72";
 		};
+		"D8E5373F4B5F2A924B6E589E" = {
+			"isa" = "PBXFileReference";
+			"lastKnownFileType" = "text.xml";
+			"name" = "PrivacyInfo.xcprivacy";
+			"path" = "PushupClubWidget/PrivacyInfo.xcprivacy";
+			"sourceTree" = "<group>";
+		};
 		"DB2473FA2A306D8379A5BCE5" = {
 			"isa" = "PBXContainerItemProxy";
 			"containerPortal" = "98F54143AB4E86B28C3AFEE0";
@@ -917,6 +928,7 @@
 			"name" = "Widget";
 			"children" = (
 				"E8E4BBA3F1566AF4A930B234",
+				"D8E5373F4B5F2A924B6E589E",
 			);
 			"sourceTree" = "<group>";
 		};
@@ -1027,6 +1039,7 @@
 				"TEST_TARGET_NAME" = "PushupClub";
 				"SWIFT_OPTIMIZATION_LEVEL" = "-Onone";
 				"DEBUG_INFORMATION_FORMAT" = "dwarf";
+				"ONLY_ACTIVE_ARCH" = "YES";
 				"ENABLE_TESTABILITY" = "YES";
 				"SWIFT_ACTIVE_COMPILATION_CONDITIONS" = "$(inherited) DEBUG";
 				"GCC_PREPROCESSOR_DEFINITIONS" = (
@@ -1051,7 +1064,7 @@
 			"isa" = "PBXResourcesBuildPhase";
 			"buildActionMask" = 2147483647;
 			"files" = (
-				"98D3D7482280E46ACB169A9A",
+				"992CBA11084A6B5FCE09D03F",
 			);
 			"runOnlyForDeploymentPostprocessing" = 0;
 		};

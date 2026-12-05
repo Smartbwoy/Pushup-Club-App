@@ -40,7 +40,11 @@ struct StatTile: View {
 }
 struct ActivitySheet: UIViewControllerRepresentable {
     let items: [Any]
-    func makeUIViewController(context: Context) -> UIActivityViewController { UIActivityViewController(activityItems: items, applicationActivities: nil) }
+    func makeUIViewController(context: Context) -> UIActivityViewController {
+        let controller = UIActivityViewController(activityItems: items, applicationActivities: nil)
+        controller.modalPresentationStyle = .pageSheet
+        return controller
+    }
     func updateUIViewController(_ uiViewController: UIActivityViewController, context: Context) {}
 }
 struct ProgressShare: Identifiable { let id = UUID(); let image: UIImage }

@@ -77,7 +77,7 @@ public struct WorkoutDraft: Codable, Equatable, Identifiable, Sendable {
         currentReps = min(max(0, 50_000 - completed.reduce(0, +)), max(0, currentReps + amount))
     }
     public mutating func addSet() {
-        guard targets.count < 100 else { return }; targets.append(max(1, currentTarget))
+        guard targets.count < 100, programID != "challenge_30_day_30" else { return }; targets.append(max(1, currentTarget))
     }
     /// Returns true when the last set is complete. The caller saves the session once, using id.
     public mutating func endSet(at now: Int64) -> Bool {

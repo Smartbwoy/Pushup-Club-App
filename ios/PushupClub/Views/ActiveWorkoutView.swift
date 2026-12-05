@@ -54,7 +54,7 @@ struct ActiveWorkoutView: View {
                         HStack { Text("Session total"); Spacer(); Text("\(draft.total) reps").bold().monospacedDigit() }
                         if !draft.completed.isEmpty { Text("Completed sets: " + draft.completed.map(String.init).joined(separator: " · ")).font(.footnote).foregroundStyle(.secondary) }
                         HStack {
-                            Button("Add another set") { store.updateDraft { $0.addSet() } }.disabled(draft.targets.count >= 100)
+                            Button("Add another set") { store.updateDraft { $0.addSet() } }.disabled(draft.targets.count >= 100 || draft.programID == "challenge_30_day_30")
                             Spacer()
                             Button("Discard", role: .destructive) { discardConfirm = true }
                         }.frame(minHeight: 44)
@@ -72,7 +72,8 @@ struct ActiveWorkoutView: View {
                 .alert("Workout", isPresented: Binding(get: { store.message != nil }, set: { if !$0 { store.message = nil } })) {
                     Button("OK") { store.message = nil }
                 } message: { Text(store.message ?? "") }
-        }.interactiveDismissDisabled().onAppear { workout.showPanel(); UIApplication.shared.isIdleTimerDisabled = true }
+        }.interactiveDismissDisabled().onAppear { workout.showPanel(); UIApplication.shared.isIdleTimerDisabled = store.snapshot.draft?.phase != .paused }
+            .onChange(of: store.snapshot.draft?.phase) { _, phase in UIApplication.shared.isIdleTimerDisabled = phase == .running || phase == .rest }
             .onDisappear { workout.hidePanel(); UIApplication.shared.isIdleTimerDisabled = false }
             .onReceive(timer) { _ in workout.tick() }
     }

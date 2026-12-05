@@ -76,6 +76,8 @@ final class CoreTests: XCTestCase {
         challenge.record(programID: "challenge_30_day_1", reps: 20)
         XCTAssertEqual(challenge.completedDays, 1)
         XCTAssertEqual(TrainingProgram.challenge(baseline: 10, day: 30).sets, [10])
+        var retest = WorkoutDraft(program: TrainingProgram.challenge(baseline: 10, day: 30))
+        retest.addSet(); XCTAssertEqual(retest.targets.count, 1)
         XCTAssertLessThan(TrainingProgram.challenge(baseline: 10, day: 5).total, TrainingProgram.challenge(baseline: 10, day: 4).total)
     }
     func testBadgesRemainEarnedAfterStreakBreaks() {

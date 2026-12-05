@@ -76,7 +76,7 @@ struct RootView: View {
         .onChange(of: store.snapshot.draft == nil) { _, isNil in if isNil { showingWorkout = false } }
         .onChange(of: clubs.userID) { _, uid in if uid != nil { Task { await clubs.sync(store.snapshot) } } }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .background { workout.pause() }
+            if phase != .active { workout.pause() }
             if phase == .active { Task { await refreshServices() } }
         }
         .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification)) { _ in Task { await refreshServices() } }

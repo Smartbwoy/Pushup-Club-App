@@ -62,6 +62,7 @@ final class ClubService: ObservableObject {
     private var clubsListener: ListenerRegistration?
     private var appleNonce: String?
     private var appleDeleting = false
+    private var syncGeneration = 0
     var usesApple: Bool { configured && Auth.auth().currentUser?.providerData.contains { $0.providerID == "apple.com" } == true }
 
     static func configureIfPresent() {
@@ -198,12 +199,13 @@ final class ClubService: ObservableObject {
     }
     func sync(_ snapshot: AppSnapshot) async {
         guard configured, userID != nil else { return }
+        syncGeneration += 1; let requestGeneration = syncGeneration
         do {
             let (db, uid) = try connection()
             let payload = stats(snapshot, uid: uid)
             let documents = try await db.collection("clubs").whereField("memberUids", arrayContains: uid).getDocuments()
             for document in documents.documents {
-                guard Auth.auth().currentUser?.uid == uid else { return }
+                guard Auth.auth().currentUser?.uid == uid, requestGeneration == syncGeneration else { return }
                 try await document.reference.updateData(["memberStats.\(uid)": payload, "updatedAt": FieldValue.serverTimestamp()])
             }
         } catch { message = "Club totals could not sync. Your workout is saved on this phone. Try Sync again when connected." }

@@ -58,7 +58,7 @@ def configuration_list(name, settings, base=None):
         values.update({"SWIFT_OPTIMIZATION_LEVEL": "-Onone" if mode == "Debug" else "-O",
                        "DEBUG_INFORMATION_FORMAT": "dwarf" if mode == "Debug" else "dwarf-with-dsym"})
         if mode == "Debug":
-            values.update({"ENABLE_TESTABILITY": "YES", "SWIFT_ACTIVE_COMPILATION_CONDITIONS": "$(inherited) DEBUG", "GCC_PREPROCESSOR_DEFINITIONS": ["$(inherited)", "DEBUG=1"]})
+            values.update({"ONLY_ACTIVE_ARCH": "YES", "ENABLE_TESTABILITY": "YES", "SWIFT_ACTIVE_COMPILATION_CONDITIONS": "$(inherited) DEBUG", "GCC_PREPROCESSOR_DEFINITIONS": ["$(inherited)", "DEBUG=1"]})
         extra = {"baseConfigurationReference": base} if base else {}
         configs.append(add("config:" + name + mode, "XCBuildConfiguration", name=mode, buildSettings=values, **extra))
     return add("configs:" + name, "XCConfigurationList", buildConfigurations=configs, defaultConfigurationIsVisible=0, defaultConfigurationName="Release")
@@ -70,6 +70,7 @@ base_config = file("Config/Base.xcconfig")
 config_files = [base_config] + [file(str(p.relative_to(ROOT))) for p in sorted((ROOT / "Config").iterdir()) if p.name != "Base.xcconfig" and p.name != "Local.xcconfig" and p.suffix in [".plist", ".entitlements", ".example"]]
 app_files = [file(str(p.relative_to(ROOT))) for p in sorted((ROOT / "PushupClub").rglob("*.swift"))]
 widget_files = [file("PushupClubWidget/PushupClubWidget.swift")]
+widget_privacy = file("PushupClubWidget/PrivacyInfo.xcprivacy")
 unit_files = [file(str(p.relative_to(ROOT))) for p in sorted((ROOT / "PushupClubTests").glob("*.swift"))]
 ui_files = [file(str(p.relative_to(ROOT))) for p in sorted((ROOT / "PushupClubUITests").glob("*.swift"))]
 privacy = file("PushupClub/Resources/PrivacyInfo.xcprivacy")
@@ -123,7 +124,7 @@ for name, sources, products in [("PushupClub", app_files, app_products), ("Pushu
         product_type = "com.apple.product-type.application"
     elif name == "PushupClubWidget":
         settings.update({"PRODUCT_BUNDLE_IDENTIFIER": "$(APP_BUNDLE_IDENTIFIER).widget", "INFOPLIST_FILE": "Config/Widget-Info.plist", "GENERATE_INFOPLIST_FILE": "NO", "CODE_SIGN_ENTITLEMENTS": "Config/Widget.entitlements", "APPLICATION_EXTENSION_API_ONLY": "YES", "SKIP_INSTALL": "YES", "LD_RUNPATH_SEARCH_PATHS": ["$(inherited)", "@executable_path/Frameworks", "@executable_path/../../Frameworks"]})
-        target_phases += [phase(name, "PBXResourcesBuildPhase", [privacy])]
+        target_phases += [phase(name, "PBXResourcesBuildPhase", [widget_privacy])]
         product_type = "com.apple.product-type.app-extension"
     else:
         settings.update({"PRODUCT_BUNDLE_IDENTIFIER": "$(APP_BUNDLE_IDENTIFIER)." + name.lower(), "GENERATE_INFOPLIST_FILE": "YES", "LD_RUNPATH_SEARCH_PATHS": ["$(inherited)", "@executable_path/Frameworks", "@loader_path/Frameworks"]})
@@ -138,7 +139,7 @@ for name, sources, products in [("PushupClub", app_files, app_products), ("Pushu
     assert result == targets[name]
 
 products_group = group("Products", list(product_refs.values()))
-main_group = group("Root", [group("PushupClub", app_files + resources), group("Widget", widget_files), group("Tests", unit_files + ui_files), group("Config", config_files), file("PushupCore", "folder"), products_group])
+main_group = group("Root", [group("PushupClub", app_files + resources), group("Widget", widget_files + [widget_privacy]), group("Tests", unit_files + ui_files), group("Config", config_files), file("PushupCore", "folder"), products_group])
 project_settings = {"CLANG_ENABLE_MODULES": "YES", "CLANG_ENABLE_OBJC_ARC": "YES", "SDKROOT": "iphoneos", "SUPPORTED_PLATFORMS": "iphoneos iphonesimulator", "IPHONEOS_DEPLOYMENT_TARGET": "17.0", "SWIFT_VERSION": "5.0", "SWIFT_STRICT_CONCURRENCY": "minimal", "SWIFT_COMPILATION_MODE": "wholemodule", "ENABLE_USER_SCRIPT_SANDBOXING": "YES"}
 assert add("project", "PBXProject", attributes={"BuildIndependentTargetsInParallel": "YES", "LastUpgradeCheck": "2620", "TargetAttributes": {target: {"CreatedOnToolsVersion": "26.2"} for target in targets.values()}}, buildConfigurationList=configuration_list("project", project_settings), compatibilityVersion="Xcode 15.0", developmentRegion="en", hasScannedForEncodings=0, knownRegions=["en", "Base"], mainGroup=main_group, packageReferences=[core_package, firebase, google_package], productRefGroup=products_group, projectDirPath="", projectRoot="", targets=list(targets.values())) == project_id
 PROJECT.mkdir(exist_ok=True)

@@ -25,7 +25,7 @@ jobs:
           python3 ios/scripts/check_android_contract.py
           git diff --exit-code -- ios/PushupClub.xcodeproj
           plutil -lint ios/PushupClub.xcodeproj/project.pbxproj
-          find ios/Config ios/PushupClub/Resources -type f \( -name '*.plist' -o -name '*.entitlements' -o -name '*.xcprivacy' \) -exec plutil -lint {} \;
+          find ios/Config ios/PushupClub/Resources ios/PushupClubWidget -type f \( -name '*.plist' -o -name '*.entitlements' -o -name '*.xcprivacy' \) -exec plutil -lint {} \;
       - name: Test workout engine and Android backup compatibility
         run: swift test --package-path ios/PushupCore
       - name: Select an installed iPhone simulator
